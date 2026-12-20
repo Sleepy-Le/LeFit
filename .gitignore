@@ -1,0 +1,40 @@
+# Environment
+.env
+.env.*
+!.env.example
+
+# Go
+backend-go/bin/
+backend-go/tmp/
+backend-go/uploads/
+backend-go/.tmp-*/
+*.exe
+*.test
+*.out
+
+# Node
+node_modules/
+frontend/dist/
+frontend/coverage/
+
+# Python
+ai-service/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+# Pose WASM is copied from the pinned @mediapipe/tasks-vision package
+frontend/public/models/wasm/
+
+# Deployment secrets and TLS material
+deploy/.env
+deploy/nginx/certs/

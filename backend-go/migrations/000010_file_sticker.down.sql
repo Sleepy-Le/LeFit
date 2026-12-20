@@ -1,0 +1,17 @@
+ALTER TABLE files
+    DROP FOREIGN KEY fk_files_parent,
+    DROP INDEX uq_files_sticker_variant,
+    DROP INDEX idx_files_purpose_created,
+    DROP INDEX idx_files_sticker_claim,
+    DROP INDEX idx_files_parent_variant,
+    DROP COLUMN sticker_claimed_by,
+    DROP COLUMN sticker_lease_expires_at,
+    DROP COLUMN sticker_next_attempt_at,
+    DROP COLUMN sticker_attempts,
+    DROP COLUMN sticker_low_confidence,
+    DROP COLUMN sha256,
+    DROP COLUMN style_version,
+    DROP COLUMN sticker_style,
+    DROP COLUMN purpose,
+    DROP COLUMN variant,
+    DROP COLUMN parent_file_id;

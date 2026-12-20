@@ -1,0 +1,209 @@
+version: knowledge-eval-v1
+documents:
+  - doc_id: eval-squat
+    file: squat.md
+    title: 深蹲动作指南
+    tags: 深蹲,动作
+  - doc_id: eval-bench
+    file: bench.md
+    title: 卧推动作指南
+    tags: 卧推,动作
+  - doc_id: eval-running
+    file: running-recovery.md
+    title: 跑步与恢复指南
+    tags: 跑步,恢复
+  - doc_id: eval-knee
+    file: knee-pain.md
+    title: 膝痛与禁忌指南
+    tags: 膝痛,伤病
+  - doc_id: eval-nutrition
+    file: nutrition.md
+    title: 营养与蛋白质指南
+    tags: 营养,蛋白质
+  - doc_id: eval-planning
+    file: planning.md
+    title: 训练计划基础
+    tags: 训练计划,频率
+
+cases:
+  - query: 深蹲时膝盖内扣怎么纠正
+    category: action_guide
+    expected:
+      - doc_id: eval-squat
+        contains: 膝盖内扣
+  - query: 深蹲脚尖应该朝哪个方向
+    category: action_guide
+    expected:
+      - doc_id: eval-squat
+        contains: 脚尖略向外
+  - query: 深蹲背部怎么保持
+    category: action_guide
+    expected:
+      - doc_id: eval-squat
+        contains: 背部中立
+  - query: 深蹲脚跟离地怎么办
+    category: action_guide
+    expected:
+      - doc_id: eval-squat
+        contains: 脚跟离地，说明
+  - query: 深蹲初学者每周练几次
+    category: action_guide
+    expected:
+      - doc_id: eval-squat
+        contains: 每周安排两到三次
+  - query: 深蹲每组做多少次
+    category: action_guide
+    expected:
+      - doc_id: eval-squat
+        contains: 八到十二次
+  - query: 深蹲组间休息多久
+    category: action_guide
+    expected:
+      - doc_id: eval-squat
+        contains: 九十秒
+  - query: 深蹲主要练哪些肌肉
+    category: action_guide
+    expected:
+      - doc_id: eval-squat
+        contains: 股四头肌
+
+  - query: 卧推肩胛骨怎么放
+    category: action_guide
+    expected:
+      - doc_id: eval-bench
+        contains: 肩胛骨后缩下沉
+  - query: 卧推时肩膀前倾怎么办
+    category: action_guide
+    expected:
+      - doc_id: eval-bench
+        contains: 肩膀前倾
+  - query: 卧推握距多宽
+    category: action_guide
+    expected:
+      - doc_id: eval-bench
+        contains: 握距略宽于肩
+  - query: 卧推手腕保持什么姿势
+    category: action_guide
+    expected:
+      - doc_id: eval-bench
+        contains: 手腕保持中立
+  - query: 卧推需要保护者吗
+    category: action_guide
+    expected:
+      - doc_id: eval-bench
+        contains: 保护者
+  - query: 卧推为什么不要弹震胸口
+    category: action_guide
+    expected:
+      - doc_id: eval-bench
+        contains: 弹震胸口
+
+  - query: 跑步后小腿酸痛怎么缓解
+    category: action_guide
+    expected:
+      - doc_id: eval-running
+        contains: 小腿酸痛可以通过
+  - query: 跑步姿势脚怎么落地
+    category: action_guide
+    expected:
+      - doc_id: eval-running
+        contains: 落地要轻
+  - query: 跑步后拉伸有用吗
+    category: action_guide
+    expected:
+      - doc_id: eval-running
+        contains: 拉伸、泡沫轴
+  - query: 睡眠不足对恢复有什么影响
+    category: action_guide
+    expected:
+      - doc_id: eval-running
+        contains: 睡眠不足
+  - query: 同一部位训练后多久可以再练
+    category: action_guide
+    expected:
+      - doc_id: eval-running
+        contains: 四十八小时
+
+  - query: 跑步膝盖外侧疼怎么办
+    category: injury
+    expected:
+      - doc_id: eval-knee
+        contains: 膝盖外侧疼痛
+  - query: 膝盖疼还能深蹲吗
+    category: injury
+    expected:
+      - doc_id: eval-knee
+        contains: 深蹲、弓箭步
+  - query: 怀疑半月板损伤还能负重吗
+    category: injury
+    expected:
+      - doc_id: eval-knee
+        contains: 半月板损伤
+  - query: 膝盖急性肿胀怎么处理
+    category: injury
+    expected:
+      - doc_id: eval-knee
+        contains: 冰敷十到十五分钟
+  - query: 膝盖肿胀可以马上热敷吗
+    category: injury
+    expected:
+      - doc_id: eval-knee
+        contains: 不要立即热敷
+
+  - query: 每天需要多少蛋白质
+    category: nutrition
+    expected:
+      - doc_id: eval-nutrition
+        contains: 每公斤体重摄入
+  - query: 减脂期蛋白质要吃多少
+    category: nutrition
+    expected:
+      - doc_id: eval-nutrition
+        contains: 减脂期
+  - query: 训练前多久吃东西
+    category: nutrition
+    expected:
+      - doc_id: eval-nutrition
+        contains: 训练前一到两小时
+  - query: 训练后多久补充蛋白质
+    category: nutrition
+    expected:
+      - doc_id: eval-nutrition
+        contains: 训练后一小时内
+  - query: 训练时怎么补水
+    category: nutrition
+    expected:
+      - doc_id: eval-nutrition
+        contains: 含电解质的饮料
+  - query: 素食者怎么补充蛋白质
+    category: nutrition
+    expected:
+      - doc_id: eval-nutrition
+        contains: 素食者
+
+  - query: 每周训练几次比较合适
+    category: planning
+    expected:
+      - doc_id: eval-planning
+        contains: 每周训练两到三次
+  - query: 增肌训练组间休息多久
+    category: planning
+    expected:
+      - doc_id: eval-planning
+        contains: 组间休息六十到九十秒
+  - query: 什么时候可以增加重量
+    category: planning
+    expected:
+      - doc_id: eval-planning
+        contains: 增加百分之二点五到五
+  - query: 训练计划怎么安排分化
+    category: planning
+    expected:
+      - doc_id: eval-planning
+        contains: 上下肢分化
+
+no_result_queries:
+  - 今天天气怎么样？
+  - 股票行情
+  - 推荐一部电影
+  - Python 编程

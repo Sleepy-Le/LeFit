@@ -1,0 +1,127 @@
+server:
+  addr: ":8080"
+  mode: "debug"
+  env: "dev"
+  allowed_origins:
+    - "http://localhost:5173"
+    - "http://127.0.0.1:5173"
+  trusted_proxies: []
+  slow_request_threshold: "3s"
+  slow_sql_threshold: "500ms"
+  shutdown_timeout: "10s"
+  drain_timeout: "15s"
+  worker_shutdown_timeout: "5s"
+
+database:
+  dsn: ""
+  max_open_conns: 25
+  max_idle_conns: 10
+  conn_max_lifetime: "30m"
+
+pg:
+  dsn: ""
+
+redis:
+  url: "redis://127.0.0.1:6379/1"
+  dial_timeout: "3s"
+  read_timeout: "3s"
+  write_timeout: "3s"
+  pool_size: 20
+
+rate_limit:
+  login_ip_attempts: 30
+  register_global_per_minute: 30
+  login_global_per_minute: 120
+  hash_per_minute: 60
+  hash_concurrency: 2
+  chat_global_per_minute: 80
+  chat_concurrency: 8
+  vision_per_minute: 6
+  polish_per_minute: 4
+  memory_per_minute: 12
+  global_multiplier: 10
+  login_attempts: 5
+  login_window: "5m"
+  login_lock: "15m"
+  register_attempts: 3
+  register_window: "1h"
+  chat_per_minute: 20
+  pose_events_per_minute: 60
+  internal_per_minute: 600
+  chat_generation_ttl: "65m"
+
+cache:
+  equipment_categories_ttl: "5m"
+  equipment_list_ttl: "5m"
+  equipment_detail_ttl: "10m"
+  ai_context_ttl: "60s"
+
+auth:
+  jwt_secret: ""
+  access_ttl: "15m"
+  refresh_ttl: "168h"
+  cookie_secure: false
+  cookie_domain: ""
+  cookie_same_site: "lax"
+  bcrypt_cost: 12
+
+admin:
+  username: ""
+  password: ""
+
+knowledge:
+  worker_enabled: true
+  worker_interval: "2s"
+  worker_lease: "5m"
+  worker_retry_base: "5s"
+
+pose:
+  worker_enabled: true
+  worker_interval: "1m"
+
+sticker:
+  worker_enabled: true
+  worker_interval: "2s"
+  worker_lease: "5m"
+  retry_base: "5s"
+  max_attempts: 2
+  timeout: "60s"
+  style_version_pixel: "u2netp-pixel-v1"
+  style_version_cutout: "u2netp-cutout-v1"
+  daily_limit: 100
+  user_concurrency: 2
+  global_concurrency: 4
+
+ai:
+  base_url: "http://127.0.0.1:8090"
+  internal_secret: ""
+  timeout: "60s"
+  index_timeout: "5m"
+
+internal:
+  addr: "127.0.0.1:8081"
+  allowed_cidrs:
+    - "127.0.0.1/32"
+    - "::1/128"
+
+oss:
+  endpoint: ""
+  public_endpoint: ""
+  region: ""
+  bucket: ""
+  sts_role_arn: ""
+  sts_endpoint: ""
+  access_key_id: ""
+  access_key_secret: ""
+  presign_ttl: "15m"
+
+file:
+  max_image_mb: 8
+  max_doc_mb: 20
+  max_image_pixels: 25000000
+  presign_limit_per_hour: 30
+  global_daily_quota_mb: 2048
+  daily_quota_mb: 200
+  sign_url_limit_per_hour: 300
+  pending_expire_after: "1h"
+  cleanup_interval: "10m"

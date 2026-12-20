@@ -1,0 +1,51 @@
+[project]
+name = "lefit-ai-service"
+version = "0.1.0"
+description = "LeFit AI service"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "fastapi==0.165.0",
+    "uvicorn==0.55.0",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.3",
+    "langgraph==1.2.25",
+    "langchain-core==1.8.5",
+    "langchain-openai==1.8.5",
+    "langchain-text-splitters==1.2.0",
+    "langgraph-checkpoint-redis==0.6.0",
+    "pypdf==7.2.0",
+    "redis==8.2.0",
+    "httpx==0.29.0",
+    "PyYAML==6.0.4",
+    "psycopg[binary]==3.3.9",
+    "pgvector==0.5.1",
+    "jieba==0.42.1",
+    "psycopg-pool==3.3.3",
+    "pillow==13.0.0",
+    "onnxruntime==1.32.0",
+    "numpy==2.5.5",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "pytest-asyncio==1.5.0",
+    "ruff==0.17.6",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[[tool.uv.index]]
+url = "https://mirrors.aliyun.com/pypi/simple/"
+default = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC"]

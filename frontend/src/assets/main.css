@@ -1,0 +1,273 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  background: #f5f7fa;
+  color: #303133;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.auth-page {
+  display: flex;
+  min-height: calc(100% - 64px);
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: linear-gradient(135deg, #eef4ff 0%, #f7f9fc 55%, #eafaf3 100%);
+}
+
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 8px;
+}
+
+.page h1 {
+  margin: 0 0 12px;
+  font-size: 26px;
+}
+
+.page p {
+  color: #606266;
+  line-height: 1.7;
+}
+
+.admin-layout__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border-bottom: 1px solid #ebeef5;
+}
+
+.brand {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #2f6bff;
+}
+
+.user-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-name {
+  color: #606266;
+  font-size: 14px;
+}
+
+.layout__main {
+  padding: 24px;
+}
+
+.admin-layout {
+  min-height: 100%;
+}
+
+.admin-layout__aside {
+  padding: 20px 12px;
+  background: #fff;
+  border-right: 1px solid #ebeef5;
+}
+
+.admin-layout__aside .brand {
+  padding: 0 8px 20px;
+  font-size: 18px;
+}
+
+.admin-layout__header {
+  padding: 0 24px;
+}
+
+/* User and public error surfaces only. Admin keeps Element Plus defaults. */
+.lf-theme {
+  --lf-bg: #fafaf7;
+  --lf-surface: #fff;
+  --lf-sage: #89a77b;
+  --lf-pine: #25482d;
+  --lf-action: #38632c;
+  --lf-text: #192f24;
+  --lf-muted: #536458;
+  --lf-line: #dfe5da;
+  --lf-tint: #eff5e9;
+  --lf-training-bg: #111613;
+  --lf-training-accent: #b9ed76;
+  --lf-title: clamp(1.5rem, 2vw, 2rem);
+  --lf-small: 0.875rem;
+  --lf-radius: 20px;
+  --lf-shadow: 0 10px 36px rgb(31 54 35 / 10%);
+  --lf-width: 1400px;
+  --lf-space: clamp(16px, 2.2vw, 32px);
+  --lf-gutter: clamp(14px, 3vw, 48px);
+  --lf-left: max(var(--lf-gutter), env(safe-area-inset-left));
+  --lf-right: max(var(--lf-gutter), env(safe-area-inset-right));
+  --lf-header: max(76px, 4.5rem);
+  --lf-dock: 0px;
+  --el-color-primary: var(--lf-pine);
+  --el-color-primary-light-3: #436947;
+  --el-color-primary-light-5: #69966b;
+  --el-color-primary-light-7: #b9cfb1;
+  --el-color-primary-light-8: #dce9d4;
+  --el-color-primary-light-9: var(--lf-tint);
+  --el-color-primary-dark-2: #17341e;
+  --el-border-radius-base: 12px;
+  --el-border-radius-round: 24px;
+  --el-border-color: #cad5c8;
+  --el-text-color-primary: var(--lf-text);
+  --el-text-color-regular: #405446;
+  background: var(--lf-bg);
+  color: var(--lf-text);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
+}
+.lf-layout {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: var(--lf-dock);
+}
+.lf-main {
+  width: 100%;
+  max-width: var(--lf-width);
+  margin-inline: auto;
+  flex: 1;
+  padding: var(--lf-space) var(--lf-right) var(--lf-space) var(--lf-left);
+  overflow-wrap: anywhere;
+}
+.lf-layout.immersive {
+  --lf-header: 0px;
+}
+.lf-main > :where(.page) {
+  max-width: 100%;
+  padding: 0;
+}
+.lf-panel,
+.lf-error .el-result {
+  padding: var(--lf-space);
+  background: var(--lf-surface);
+  border: 1px solid var(--lf-line);
+  border-radius: var(--lf-radius);
+  box-shadow: var(--lf-shadow);
+}
+.lf-error {
+  min-height: 100dvh;
+}
+.lf-error .el-result {
+  width: min(100%, 28rem);
+}
+.lf-theme .el-card {
+  --el-card-border-radius: var(--lf-radius);
+  --el-card-border-color: var(--lf-line);
+}
+.lf-theme .el-button:not(.el-button--small, .is-circle) {
+  min-height: 44px;
+  height: auto;
+  white-space: normal;
+  line-height: 1.4;
+  max-width: 100%;
+}
+.lf-theme .el-button--primary:not(.is-text, .is-link) {
+  border-radius: 24px;
+}
+.lf-theme :focus-visible {
+  outline: 3px solid var(--lf-action);
+  outline-offset: 3px;
+}
+.lf-main :is(:focus, [id], .records, .workbench, button, a[href]) {
+  scroll-margin-top: calc(var(--lf-header) + env(safe-area-inset-top) + 16px);
+  scroll-margin-bottom: calc(var(--lf-dock) + 14px);
+}
+.lf-theme .el-dialog,
+body:has(.lf-layout) > .el-overlay .el-dialog {
+  max-width: calc(100vw - 24px);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1023.98px) {
+  .lf-layout:not(.immersive) {
+    --lf-header: max(64px, 3.8rem);
+    --lf-tabs: max(66px, 4rem);
+    --lf-dock: calc(var(--lf-tabs) + env(safe-area-inset-bottom) + 1px);
+  }
+  .lf-theme .el-button--small:not(.is-circle) {
+    min-height: 44px;
+    height: auto;
+    white-space: normal;
+  }
+  .lf-main .el-dialog {
+    margin-top: 4dvh;
+    margin-bottom: 4dvh;
+  }
+  .lf-main :is(.el-input__inner, .el-textarea__inner) {
+    font-size: 1rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lf-theme *,
+  .lf-theme *::before,
+  .lf-theme *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Scroll journal forms independently of their actions. */
+.lf-main .el-dialog.day-dialog {
+  margin: max(3dvh, env(safe-area-inset-top)) auto;
+  max-height: calc(94dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--lf-radius);
+}
+.day-dialog .el-dialog__body {
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  padding-inline: 4px;
+}
+.day-dialog .el-dialog__footer {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.day-dialog .el-dialog__footer .el-button {
+  margin: 0;
+  padding-inline: 10px;
+}
+.day-dialog .el-input__wrapper {
+  min-height: 44px;
+}
+.day-dialog .el-dialog__body :focus {
+  scroll-margin: 10px;
+}
+@media (max-width: 480px) {
+  .day-dialog .el-dialog__footer .el-button {
+    flex: 1 0 40%;
+  }
+}
+@media (max-height: 470px) {
+  .lf-main .el-dialog.day-dialog {
+    padding-block: 10px;
+  }
+  .day-dialog .el-dialog__footer,
+  .day-dialog .el-dialog__header {
+    padding-block: 4px;
+  }
+}

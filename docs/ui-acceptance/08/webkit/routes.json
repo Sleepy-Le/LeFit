@@ -1,0 +1,1775 @@
+{
+  "browser": "26.5",
+  "routes": [
+    [
+      "guest",
+      "/"
+    ],
+    [
+      "legal",
+      "/legal/:doc?/:version?"
+    ],
+    [
+      "home",
+      "/home"
+    ],
+    [
+      "privacy",
+      "/privacy"
+    ],
+    [
+      "memories",
+      "/memories"
+    ],
+    [
+      "cycles",
+      "/cycles"
+    ],
+    [
+      "workout",
+      "/workout/:id?"
+    ],
+    [
+      "chat",
+      "/chat/:sessionId?"
+    ],
+    [
+      "checkin",
+      "/checkin/:date?"
+    ],
+    [
+      "checkin-confirm",
+      "/checkin/confirm/:fileId"
+    ],
+    [
+      "profile",
+      "/profile"
+    ],
+    [
+      "profile-edit",
+      "/profile/edit"
+    ],
+    [
+      "pose-home",
+      "/pose"
+    ],
+    [
+      "pose-session",
+      "/pose/session/:id"
+    ],
+    [
+      "pose-report",
+      "/pose/reports/:id"
+    ],
+    [
+      "equipment-list",
+      "/equipment"
+    ],
+    [
+      "equipment-detail",
+      "/equipment/:id"
+    ],
+    [
+      "admin-dashboard",
+      "/admin/"
+    ],
+    [
+      "admin-users",
+      "/admin/users"
+    ],
+    [
+      "admin-exercises",
+      "/admin/exercises"
+    ],
+    [
+      "admin-equipment",
+      "/admin/equipment"
+    ],
+    [
+      "admin-knowledge",
+      "/admin/knowledge"
+    ],
+    [
+      "admin-pose-rules",
+      "/admin/pose-rules"
+    ],
+    [
+      "admin-knowledge-detail",
+      "/admin/knowledge/:id"
+    ],
+    [
+      "admin-equipment-categories",
+      "/admin/equipment/categories"
+    ],
+    [
+      "admin-equipment-new",
+      "/admin/equipment/new"
+    ],
+    [
+      "admin-equipment-edit",
+      "/admin/equipment/:id/edit"
+    ],
+    [
+      "login",
+      "/login"
+    ],
+    [
+      "register",
+      "/register"
+    ],
+    [
+      "forbidden",
+      "/403"
+    ],
+    [
+      "not-found",
+      "/:pathMatch(.*)*"
+    ]
+  ],
+  "results": [
+    {
+      "name": "guest",
+      "route": "/",
+      "file": "guest-360.png",
+      "viewportWarnings": 1,
+      "width": 360,
+      "active": "今日",
+      "height": 943,
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/"
+    },
+    {
+      "name": "guest",
+      "route": "/",
+      "file": "guest-390.png",
+      "viewportWarnings": 1,
+      "width": 390,
+      "active": "今日",
+      "height": 987,
+      "viewport": [
+        390,
+        844
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/"
+    },
+    {
+      "name": "guest",
+      "route": "/",
+      "file": "guest-1440.png",
+      "viewportWarnings": 1,
+      "width": 1440,
+      "active": "今日",
+      "height": 1053,
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/"
+    },
+    {
+      "name": "guest",
+      "route": "/",
+      "file": "guest-360-200.png",
+      "viewportWarnings": 0,
+      "width": 360,
+      "active": "今日",
+      "height": 1803,
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/"
+    },
+    {
+      "name": "login",
+      "route": "/login",
+      "file": "login-390.png",
+      "viewportWarnings": 0,
+      "width": 390,
+      "active": "今日",
+      "height": 987,
+      "viewport": [
+        390,
+        844
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/login"
+    },
+    {
+      "name": "guest",
+      "route": "/",
+      "file": "guest-1440-200.png",
+      "viewportWarnings": 0,
+      "width": 1440,
+      "active": "今日",
+      "height": 1156,
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/"
+    },
+    {
+      "name": "login",
+      "route": "/login",
+      "file": "login-360.png",
+      "viewportWarnings": 0,
+      "width": 360,
+      "active": "今日",
+      "height": 943,
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/login"
+    },
+    {
+      "name": "login",
+      "route": "/login",
+      "file": "login-360-200.png",
+      "viewportWarnings": 0,
+      "width": 360,
+      "active": "今日",
+      "height": 1803,
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/login"
+    },
+    {
+      "name": "login",
+      "route": "/login",
+      "file": "login-1440.png",
+      "viewportWarnings": 0,
+      "width": 1440,
+      "active": "今日",
+      "height": 1053,
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/login"
+    },
+    {
+      "name": "home",
+      "route": "/home",
+      "file": "home-390.png",
+      "viewportWarnings": 1,
+      "width": 390,
+      "active": "今日",
+      "height": 2315,
+      "viewport": [
+        390,
+        844
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/home"
+    },
+    {
+      "name": "login",
+      "route": "/login",
+      "file": "login-1440-200.png",
+      "viewportWarnings": 0,
+      "width": 1440,
+      "active": "今日",
+      "height": 1156,
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/login"
+    },
+    {
+      "name": "home",
+      "route": "/home",
+      "file": "home-360.png",
+      "viewportWarnings": 1,
+      "width": 360,
+      "active": "今日",
+      "height": 2277,
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/home"
+    },
+    {
+      "name": "workout",
+      "route": "/workout/77",
+      "file": "workout-390.png",
+      "viewportWarnings": 1,
+      "width": 390,
+      "height": 3939,
+      "viewport": [
+        390,
+        844
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/workout/77"
+    },
+    {
+      "name": "home",
+      "route": "/home",
+      "file": "home-360-200.png",
+      "viewportWarnings": 0,
+      "width": 360,
+      "active": "今日",
+      "height": 3113,
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/home"
+    },
+    {
+      "name": "home",
+      "route": "/home",
+      "file": "home-1440.png",
+      "viewportWarnings": 1,
+      "width": 1440,
+      "active": "今日",
+      "height": 1762,
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/home"
+    },
+    {
+      "name": "workout",
+      "route": "/workout/77",
+      "file": "workout-360.png",
+      "viewportWarnings": 1,
+      "width": 360,
+      "height": 3975,
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/workout/77"
+    },
+    {
+      "name": "home",
+      "route": "/home",
+      "file": "home-1440-200.png",
+      "viewportWarnings": 0,
+      "width": 1440,
+      "active": "今日",
+      "height": 1932,
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/home"
+    },
+    {
+      "name": "workout",
+      "route": "/workout/77",
+      "file": "workout-360-200.png",
+      "viewportWarnings": 0,
+      "width": 360,
+      "height": 5464,
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/workout/77"
+    },
+    {
+      "name": "workout",
+      "route": "/workout/77",
+      "file": "workout-1440.png",
+      "viewportWarnings": 1,
+      "width": 1440,
+      "height": 2501,
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/workout/77"
+    },
+    {
+      "name": "legal",
+      "route": "/legal/privacy",
+      "file": "legal-360.png",
+      "viewportWarnings": 1,
+      "width": 360,
+      "height": 4708,
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/legal/privacy"
+    },
+    {
+      "name": "workout",
+      "route": "/workout/77",
+      "file": "workout-1440-200.png",
+      "viewportWarnings": 0,
+      "width": 1440,
+      "height": 3107,
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/workout/77"
+    },
+    {
+      "name": "privacy",
+      "route": "/privacy",
+      "file": "privacy-360.png",
+      "viewportWarnings": 1,
+      "width": 360,
+      "active": "小我的",
+      "height": 4000,
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/privacy"
+    },
+    {
+      "name": "legal",
+      "route": "/legal/privacy",
+      "file": "legal-1440.png",
+      "viewportWarnings": 1,
+      "width": 1440,
+      "height": 2958,
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/legal/privacy"
+    },
+    {
+      "name": "memories",
+      "route": "/memories",
+      "file": "memories-360.png",
+      "viewportWarnings": 1,
+      "width": 360,
+      "active": "小我的",
+      "height": 1227,
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/memories"
+    },
+    {
+      "name": "privacy",
+      "route": "/privacy",
+      "file": "privacy-1440.png",
+      "viewportWarnings": 1,
+      "width": 1440,
+      "active": "小我的",
+      "height": 2519,
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/privacy"
+    },
+    {
+      "name": "cycles",
+      "route": "/cycles",
+      "file": "cycles-360.png",
+      "viewportWarnings": 1,
+      "width": 360,
+      "active": "训练",
+      "height": 1487,
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/cycles"
+    },
+    {
+      "name": "memories",
+      "route": "/memories",
+      "file": "memories-1440.png",
+      "viewportWarnings": 1,
+      "width": 1440,
+      "active": "小我的",
+      "height": 900,
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/memories"
+    },
+    {
+      "name": "chat",
+      "route": "/chat",
+      "file": "chat-360.png",
+      "viewportWarnings": 1,
+      "width": 360,
+      "active": "AI 助手",
+      "height": 800,
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/chat"
+    },
+    {
+      "name": "cycles",
+      "route": "/cycles",
+      "file": "cycles-1440.png",
+      "viewportWarnings": 1,
+      "width": 1440,
+      "active": "训练",
+      "height": 1259,
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/cycles"
+    },
+    {
+      "name": "checkin",
+      "route": "/checkin/2026-12-20?section=journal",
+      "file": "checkin-360.png",
+      "viewportWarnings": 1,
+      "width": 360,
+      "active": "手帐",
+      "height": 2454,
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/checkin/2026-12-20"
+    },
+    {
+      "name": "chat",
+      "route": "/chat",
+      "file": "chat-1440.png",
+      "viewportWarnings": 1,
+      "width": 1440,
+      "active": "AI 助手",
+      "height": 900,
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/chat"
+    },
+    {
+      "name": "checkin-confirm",
+      "route": "/checkin/confirm/999",
+      "file": "checkin-confirm-360.png",
+      "viewportWarnings": 1,
+      "width": 360,
+      "active": "饮食",
+      "height": 800,
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/checkin/confirm/999"
+    },
+    {
+      "name": "checkin",
+      "route": "/checkin/2026-12-20?section=journal",
+      "file": "checkin-1440.png",
+      "viewportWarnings": 1,
+      "width": 1440,
+      "active": "手帐",
+      "height": 1615,
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/checkin/2026-12-20"
+    },
+    {
+      "name": "profile",
+      "route": "/profile",
+      "file": "profile-360.png",
+      "viewportWarnings": 1,
+      "width": 360,
+      "active": "小我的",
+      "height": 1285,
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/profile"
+    },
+    {
+      "name": "checkin-confirm",
+      "route": "/checkin/confirm/999",
+      "file": "checkin-confirm-1440.png",
+      "viewportWarnings": 1,
+      "width": 1440,
+      "active": "饮食",
+      "height": 900,
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/checkin/confirm/999"
+    },
+    {
+      "name": "profile-edit",
+      "route": "/profile/edit",
+      "file": "profile-edit-360.png",
+      "viewportWarnings": 1,
+      "width": 360,
+      "active": "小我的",
+      "height": 1387,
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/profile/edit"
+    },
+    {
+      "name": "profile",
+      "route": "/profile",
+      "file": "profile-1440.png",
+      "viewportWarnings": 1,
+      "width": 1440,
+      "active": "小我的",
+      "height": 1142,
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/profile"
+    },
+    {
+      "name": "pose-home",
+      "route": "/pose",
+      "file": "pose-home-360.png",
+      "viewportWarnings": 1,
+      "width": 360,
+      "active": "训练",
+      "height": 1413,
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/pose"
+    },
+    {
+      "name": "profile-edit",
+      "route": "/profile/edit",
+      "file": "profile-edit-1440.png",
+      "viewportWarnings": 1,
+      "width": 1440,
+      "active": "小我的",
+      "height": 900,
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/profile/edit"
+    },
+    {
+      "name": "pose-session",
+      "route": "/pose/session/999",
+      "file": "pose-session-360.png",
+      "viewportWarnings": 1,
+      "width": 360,
+      "active": "训练",
+      "height": 800,
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": [],
+      "missing": [
+        "/pose/sessions/999"
+      ],
+      "url": "/pose/session/999"
+    },
+    {
+      "name": "pose-home",
+      "route": "/pose",
+      "file": "pose-home-1440.png",
+      "viewportWarnings": 1,
+      "width": 1440,
+      "active": "训练",
+      "height": 948,
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/pose"
+    },
+    {
+      "name": "pose-report",
+      "route": "/pose/reports/999",
+      "file": "pose-report-360.png",
+      "viewportWarnings": 1,
+      "width": 360,
+      "active": "训练",
+      "height": 800,
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": [],
+      "missing": [
+        "/pose/reports/999"
+      ],
+      "url": "/pose/reports/999"
+    },
+    {
+      "name": "pose-session",
+      "route": "/pose/session/999",
+      "file": "pose-session-1440.png",
+      "viewportWarnings": 1,
+      "width": 1440,
+      "active": "训练",
+      "height": 900,
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": [],
+      "missing": [
+        "/pose/sessions/999"
+      ],
+      "url": "/pose/session/999"
+    },
+    {
+      "name": "equipment-list",
+      "route": "/equipment",
+      "file": "equipment-list-360.png",
+      "viewportWarnings": 1,
+      "width": 360,
+      "active": "训练",
+      "height": 800,
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/equipment"
+    },
+    {
+      "name": "pose-report",
+      "route": "/pose/reports/999",
+      "file": "pose-report-1440.png",
+      "viewportWarnings": 1,
+      "width": 1440,
+      "active": "训练",
+      "height": 900,
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": [],
+      "missing": [
+        "/pose/reports/999"
+      ],
+      "url": "/pose/reports/999"
+    },
+    {
+      "name": "equipment-detail",
+      "route": "/equipment/999",
+      "file": "equipment-detail-360.png",
+      "viewportWarnings": 1,
+      "width": 360,
+      "active": "训练",
+      "height": 800,
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": [],
+      "missing": [
+        "/equipment/999"
+      ],
+      "url": "/equipment/999"
+    },
+    {
+      "name": "equipment-list",
+      "route": "/equipment",
+      "file": "equipment-list-1440.png",
+      "viewportWarnings": 1,
+      "width": 1440,
+      "active": "训练",
+      "height": 900,
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/equipment"
+    },
+    {
+      "name": "admin-dashboard",
+      "route": "/admin/",
+      "file": "admin-dashboard-360.png",
+      "viewportWarnings": 1,
+      "width": 360,
+      "height": 800,
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/admin/"
+    },
+    {
+      "name": "equipment-detail",
+      "route": "/equipment/999",
+      "file": "equipment-detail-1440.png",
+      "viewportWarnings": 1,
+      "width": 1440,
+      "active": "训练",
+      "height": 900,
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": [],
+      "missing": [
+        "/equipment/999"
+      ],
+      "url": "/equipment/999"
+    },
+    {
+      "name": "admin-users",
+      "route": "/admin/users",
+      "file": "admin-users-360.png",
+      "viewportWarnings": 1,
+      "width": 360,
+      "height": 1312,
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": [],
+      "missing": [
+        "/admin/users"
+      ],
+      "url": "/admin/users"
+    },
+    {
+      "name": "admin-dashboard",
+      "route": "/admin/",
+      "file": "admin-dashboard-1440.png",
+      "viewportWarnings": 1,
+      "width": 1440,
+      "height": 900,
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/admin/"
+    },
+    {
+      "name": "admin-exercises",
+      "route": "/admin/exercises",
+      "file": "admin-exercises-360.png",
+      "viewportWarnings": 1,
+      "width": 360,
+      "height": 1035,
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": [],
+      "missing": [
+        "/admin/exercises"
+      ],
+      "url": "/admin/exercises"
+    },
+    {
+      "name": "admin-users",
+      "route": "/admin/users",
+      "file": "admin-users-1440.png",
+      "viewportWarnings": 1,
+      "width": 1440,
+      "height": 900,
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": [],
+      "missing": [
+        "/admin/users"
+      ],
+      "url": "/admin/users"
+    },
+    {
+      "name": "admin-equipment",
+      "route": "/admin/equipment",
+      "file": "admin-equipment-360.png",
+      "viewportWarnings": 1,
+      "width": 360,
+      "height": 1052,
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": [],
+      "missing": [
+        "/admin/equipment-categories",
+        "/admin/equipment"
+      ],
+      "url": "/admin/equipment"
+    },
+    {
+      "name": "admin-exercises",
+      "route": "/admin/exercises",
+      "file": "admin-exercises-1440.png",
+      "viewportWarnings": 1,
+      "width": 1440,
+      "height": 900,
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": [],
+      "missing": [
+        "/admin/exercises"
+      ],
+      "url": "/admin/exercises"
+    },
+    {
+      "name": "admin-knowledge",
+      "route": "/admin/knowledge",
+      "file": "admin-knowledge-360.png",
+      "viewportWarnings": 1,
+      "width": 360,
+      "height": 1115,
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": [],
+      "missing": [
+        "/admin/knowledge/documents"
+      ],
+      "url": "/admin/knowledge"
+    },
+    {
+      "name": "admin-equipment",
+      "route": "/admin/equipment",
+      "file": "admin-equipment-1440.png",
+      "viewportWarnings": 1,
+      "width": 1440,
+      "height": 900,
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": [],
+      "missing": [
+        "/admin/equipment-categories",
+        "/admin/equipment"
+      ],
+      "url": "/admin/equipment"
+    },
+    {
+      "name": "admin-pose-rules",
+      "route": "/admin/pose-rules",
+      "file": "admin-pose-rules-360.png",
+      "viewportWarnings": 1,
+      "width": 360,
+      "height": 901,
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": [],
+      "missing": [
+        "/admin/pose/rule-configs"
+      ],
+      "url": "/admin/pose-rules"
+    },
+    {
+      "name": "admin-knowledge",
+      "route": "/admin/knowledge",
+      "file": "admin-knowledge-1440.png",
+      "viewportWarnings": 1,
+      "width": 1440,
+      "height": 900,
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": [],
+      "missing": [
+        "/admin/knowledge/documents"
+      ],
+      "url": "/admin/knowledge"
+    },
+    {
+      "name": "admin-knowledge-detail",
+      "route": "/admin/knowledge/999",
+      "file": "admin-knowledge-detail-360.png",
+      "viewportWarnings": 1,
+      "width": 360,
+      "height": 800,
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": [],
+      "missing": [
+        "/admin/knowledge/documents/999"
+      ],
+      "url": "/admin/knowledge/999"
+    },
+    {
+      "name": "admin-pose-rules",
+      "route": "/admin/pose-rules",
+      "file": "admin-pose-rules-1440.png",
+      "viewportWarnings": 1,
+      "width": 1440,
+      "height": 900,
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": [],
+      "missing": [
+        "/admin/pose/rule-configs"
+      ],
+      "url": "/admin/pose-rules"
+    },
+    {
+      "name": "admin-equipment-categories",
+      "route": "/admin/equipment/categories",
+      "file": "admin-equipment-categories-360.png",
+      "viewportWarnings": 1,
+      "width": 360,
+      "height": 1032,
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": [],
+      "missing": [
+        "/admin/equipment-categories"
+      ],
+      "url": "/admin/equipment/categories"
+    },
+    {
+      "name": "admin-knowledge-detail",
+      "route": "/admin/knowledge/999",
+      "file": "admin-knowledge-detail-1440.png",
+      "viewportWarnings": 1,
+      "width": 1440,
+      "height": 900,
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": [],
+      "missing": [
+        "/admin/knowledge/documents/999"
+      ],
+      "url": "/admin/knowledge/999"
+    },
+    {
+      "name": "admin-equipment-new",
+      "route": "/admin/equipment/new",
+      "file": "admin-equipment-new-360.png",
+      "viewportWarnings": 1,
+      "width": 360,
+      "height": 1117,
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": [],
+      "missing": [
+        "/admin/equipment-categories"
+      ],
+      "url": "/admin/equipment/new"
+    },
+    {
+      "name": "admin-equipment-categories",
+      "route": "/admin/equipment/categories",
+      "file": "admin-equipment-categories-1440.png",
+      "viewportWarnings": 1,
+      "width": 1440,
+      "height": 900,
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": [],
+      "missing": [
+        "/admin/equipment-categories"
+      ],
+      "url": "/admin/equipment/categories"
+    },
+    {
+      "name": "admin-equipment-edit",
+      "route": "/admin/equipment/999/edit",
+      "file": "admin-equipment-edit-360.png",
+      "viewportWarnings": 1,
+      "width": 360,
+      "height": 1117,
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": [],
+      "missing": [
+        "/admin/equipment-categories"
+      ],
+      "url": "/admin/equipment/999/edit"
+    },
+    {
+      "name": "admin-equipment-new",
+      "route": "/admin/equipment/new",
+      "file": "admin-equipment-new-1440.png",
+      "viewportWarnings": 1,
+      "width": 1440,
+      "height": 900,
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": [],
+      "missing": [
+        "/admin/equipment-categories"
+      ],
+      "url": "/admin/equipment/new"
+    },
+    {
+      "name": "register",
+      "route": "/register",
+      "file": "register-360.png",
+      "viewportWarnings": 1,
+      "width": 360,
+      "active": "今日",
+      "height": 943,
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/register"
+    },
+    {
+      "name": "admin-equipment-edit",
+      "route": "/admin/equipment/999/edit",
+      "file": "admin-equipment-edit-1440.png",
+      "viewportWarnings": 1,
+      "width": 1440,
+      "height": 900,
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": [],
+      "missing": [
+        "/admin/equipment-categories"
+      ],
+      "url": "/admin/equipment/999/edit"
+    },
+    {
+      "name": "forbidden",
+      "route": "/403",
+      "file": "forbidden-360.png",
+      "viewportWarnings": 1,
+      "width": 360,
+      "height": 800,
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/403"
+    },
+    {
+      "name": "not-found",
+      "route": "/missing",
+      "file": "not-found-360.png",
+      "viewportWarnings": 1,
+      "width": 360,
+      "height": 800,
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/missing"
+    },
+    {
+      "name": "register",
+      "route": "/register",
+      "file": "register-1440.png",
+      "viewportWarnings": 1,
+      "width": 1440,
+      "active": "今日",
+      "height": 1053,
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/register"
+    },
+    {
+      "name": "forbidden",
+      "route": "/403",
+      "file": "forbidden-1440.png",
+      "viewportWarnings": 1,
+      "width": 1440,
+      "height": 900,
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/403"
+    },
+    {
+      "name": "not-found",
+      "route": "/missing",
+      "file": "not-found-1440.png",
+      "viewportWarnings": 1,
+      "width": 1440,
+      "height": 900,
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/missing"
+    },
+    {
+      "name": "guest",
+      "route": "/",
+      "file": "guest-768.png",
+      "viewportWarnings": 1,
+      "width": 768,
+      "active": "今日",
+      "height": 1193,
+      "viewport": [
+        768,
+        1024
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/"
+    },
+    {
+      "name": "guest",
+      "route": "/",
+      "file": "guest-844.png",
+      "viewportWarnings": 1,
+      "width": 844,
+      "active": "今日",
+      "height": 774,
+      "viewport": [
+        844,
+        390
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/"
+    },
+    {
+      "name": "guest",
+      "route": "/",
+      "file": "guest-1024.png",
+      "viewportWarnings": 1,
+      "width": 1024,
+      "active": "今日",
+      "height": 817,
+      "viewport": [
+        1024,
+        768
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/"
+    },
+    {
+      "name": "guest",
+      "route": "/",
+      "file": "guest-1024-200.png",
+      "viewportWarnings": 0,
+      "width": 1024,
+      "active": "今日",
+      "height": 1369,
+      "viewport": [
+        1024,
+        768
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/"
+    },
+    {
+      "name": "login",
+      "route": "/login",
+      "file": "login-844.png",
+      "viewportWarnings": 0,
+      "width": 844,
+      "active": "今日",
+      "height": 774,
+      "viewport": [
+        844,
+        390
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/login"
+    },
+    {
+      "name": "login",
+      "route": "/login",
+      "file": "login-768.png",
+      "viewportWarnings": 0,
+      "width": 768,
+      "active": "今日",
+      "height": 1193,
+      "viewport": [
+        768,
+        1024
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/login"
+    },
+    {
+      "name": "login",
+      "route": "/login",
+      "file": "login-1024.png",
+      "viewportWarnings": 0,
+      "width": 1024,
+      "active": "今日",
+      "height": 817,
+      "viewport": [
+        1024,
+        768
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/login"
+    },
+    {
+      "name": "home",
+      "route": "/home",
+      "file": "home-844.png",
+      "viewportWarnings": 1,
+      "width": 844,
+      "active": "今日",
+      "height": 1703,
+      "viewport": [
+        844,
+        390
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/home"
+    },
+    {
+      "name": "home",
+      "route": "/home",
+      "file": "home-768.png",
+      "viewportWarnings": 1,
+      "width": 768,
+      "active": "今日",
+      "height": 2096,
+      "viewport": [
+        768,
+        1024
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/home"
+    },
+    {
+      "name": "login",
+      "route": "/login",
+      "file": "login-1024-200.png",
+      "viewportWarnings": 0,
+      "width": 1024,
+      "active": "今日",
+      "height": 1369,
+      "viewport": [
+        1024,
+        768
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/login"
+    },
+    {
+      "name": "workout",
+      "route": "/workout/77",
+      "file": "workout-844.png",
+      "viewportWarnings": 1,
+      "width": 844,
+      "height": 2746,
+      "viewport": [
+        844,
+        390
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/workout/77"
+    },
+    {
+      "name": "workout",
+      "route": "/workout/77",
+      "file": "workout-768.png",
+      "viewportWarnings": 1,
+      "width": 768,
+      "height": 3068,
+      "viewport": [
+        768,
+        1024
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/workout/77"
+    },
+    {
+      "name": "home",
+      "route": "/home",
+      "file": "home-1024.png",
+      "viewportWarnings": 1,
+      "width": 1024,
+      "active": "今日",
+      "height": 1553,
+      "viewport": [
+        1024,
+        768
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/home"
+    },
+    {
+      "name": "home",
+      "route": "/home",
+      "file": "home-1024-200.png",
+      "viewportWarnings": 0,
+      "width": 1024,
+      "active": "今日",
+      "height": 2029,
+      "viewport": [
+        1024,
+        768
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/home"
+    },
+    {
+      "name": "workout",
+      "route": "/workout/77",
+      "file": "workout-1024.png",
+      "viewportWarnings": 1,
+      "width": 1024,
+      "height": 2590,
+      "viewport": [
+        1024,
+        768
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/workout/77"
+    },
+    {
+      "name": "workout",
+      "route": "/workout/77",
+      "file": "workout-1024-200.png",
+      "viewportWarnings": 0,
+      "width": 1024,
+      "height": 3495,
+      "viewport": [
+        1024,
+        768
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/workout/77"
+    },
+    {
+      "name": "guest",
+      "route": "/",
+      "file": "guest-430.png",
+      "viewportWarnings": 1,
+      "width": 430,
+      "active": "今日",
+      "height": 1046,
+      "viewport": [
+        430,
+        932
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/"
+    },
+    {
+      "name": "guest",
+      "route": "/",
+      "file": "guest-1366.png",
+      "viewportWarnings": 1,
+      "width": 1366,
+      "active": "今日",
+      "height": 1013,
+      "viewport": [
+        1366,
+        768
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/"
+    },
+    {
+      "name": "guest",
+      "route": "/",
+      "file": "guest-1920.png",
+      "viewportWarnings": 1,
+      "width": 1920,
+      "active": "今日",
+      "height": 1080,
+      "viewport": [
+        1920,
+        1080
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/"
+    },
+    {
+      "name": "login",
+      "route": "/login",
+      "file": "login-430.png",
+      "viewportWarnings": 0,
+      "width": 430,
+      "active": "今日",
+      "height": 1046,
+      "viewport": [
+        430,
+        932
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/login"
+    },
+    {
+      "name": "login",
+      "route": "/login",
+      "file": "login-1366.png",
+      "viewportWarnings": 0,
+      "width": 1366,
+      "active": "今日",
+      "height": 1013,
+      "viewport": [
+        1366,
+        768
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/login"
+    },
+    {
+      "name": "login",
+      "route": "/login",
+      "file": "login-1920.png",
+      "viewportWarnings": 0,
+      "width": 1920,
+      "active": "今日",
+      "height": 1080,
+      "viewport": [
+        1920,
+        1080
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/login"
+    },
+    {
+      "name": "home",
+      "route": "/home",
+      "file": "home-430.png",
+      "viewportWarnings": 1,
+      "width": 430,
+      "active": "今日",
+      "height": 2349,
+      "viewport": [
+        430,
+        932
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/home"
+    },
+    {
+      "name": "home",
+      "route": "/home",
+      "file": "home-1366.png",
+      "viewportWarnings": 1,
+      "width": 1366,
+      "active": "今日",
+      "height": 1720,
+      "viewport": [
+        1366,
+        768
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/home"
+    },
+    {
+      "name": "home",
+      "route": "/home",
+      "file": "home-1920.png",
+      "viewportWarnings": 1,
+      "width": 1920,
+      "active": "今日",
+      "height": 1762,
+      "viewport": [
+        1920,
+        1080
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/home"
+    },
+    {
+      "name": "workout",
+      "route": "/workout/77",
+      "file": "workout-430.png",
+      "viewportWarnings": 1,
+      "width": 430,
+      "height": 3514,
+      "viewport": [
+        430,
+        932
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/workout/77"
+    },
+    {
+      "name": "workout",
+      "route": "/workout/77",
+      "file": "workout-1366.png",
+      "viewportWarnings": 1,
+      "width": 1366,
+      "height": 2478,
+      "viewport": [
+        1366,
+        768
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/workout/77"
+    },
+    {
+      "name": "workout",
+      "route": "/workout/77",
+      "file": "workout-1920.png",
+      "viewportWarnings": 1,
+      "width": 1920,
+      "height": 2637,
+      "viewport": [
+        1920,
+        1080
+      ],
+      "issues": [],
+      "missing": [],
+      "url": "/workout/77"
+    }
+  ]
+}

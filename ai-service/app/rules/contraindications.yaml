@@ -1,0 +1,46 @@
+version: "contra-v1"
+
+rules:
+  - id: "knee-deep-flexion"
+    body_parts: ["膝", "膝盖", "膝关节", "knee"]
+    movements: ["深蹲", "杠铃深蹲", "高脚杯深蹲", "弓步", "箭步蹲", "跳箱", "深跳", "squat", "lunge"]
+    level: "high"
+    reason: "膝关节伤病下深屈膝负重风险较高"
+    alternatives:
+      - name: "坐姿腿屈伸"
+        reason: "减少膝关节深屈与负重"
+      - name: "臀桥"
+        reason: "在不增加膝屈曲负荷的情况下训练后链"
+
+  - id: "shoulder-overhead"
+    body_parts: ["肩", "肩膀", "肩关节", "shoulder"]
+    movements: ["推举", "肩推", "过头推举", "引体向上", "卧推", "overhead press", "bench press"]
+    level: "high"
+    reason: "肩部伤病下过顶或大重量推举风险较高"
+    alternatives:
+      - name: "弹力带划船"
+        reason: "以水平拉替代过顶推举，减少肩关节压力"
+      - name: "面拉"
+        reason: "强化肩后束且避免过顶负荷"
+
+  - id: "lower-back-flexion"
+    body_parts: ["腰", "下背", "腰椎", "lower back"]
+    movements: ["硬拉", "杠铃划船", "仰卧起坐", "卷腹", "deadlift", "barbell row"]
+    level: "high"
+    reason: "腰部伤病下脊柱屈曲或大重量铰链风险较高"
+    alternatives:
+      - name: "鸟狗式"
+        reason: "低负荷训练核心稳定，避免脊柱屈曲"
+      - name: "臀桥"
+        reason: "在仰卧位训练后链，减少腰部负荷"
+
+  - id: "ankle-impact"
+    body_parts: ["踝", "脚踝", "ankle"]
+    movements: ["跑步", "跳跃", "跳绳", "跳箱", "running", "jump"]
+    level: "medium"
+    reason: "踝关节伤病下高冲击动作可能加重症状"
+    alternatives:
+      - name: "坐姿提踵"
+        reason: "低冲击训练小腿，减少踝关节冲击"
+      - name: "固定自行车"
+        reason: "保持心肺刺激并减少踝部冲击"

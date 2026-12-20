@@ -1,0 +1,16 @@
+cases:
+  - question: 睡眠不足怎么恢复？
+    expected: general
+  - question: 我不想要训练计划，只想问睡眠。
+    expected: general
+  - question: 给我安排一周训练计划。
+    expected: training_plan
+  - question: 今天吃了炸鸡，热量高吗？
+    expected: nutrition
+  - question: 卧推的标准动作是什么？
+    expected: exercise_guide
+  - question: 膝盖疼还能深蹲吗？
+    expected: risk_check
+  - question: 帮我看看这个图片。
+    expected: general
+    needs_clarification: true

@@ -1,0 +1,76 @@
+{
+  "version": "contra-v1",
+  "rules": [
+    {
+      "id": "knee-deep-flexion",
+      "parts": [
+        "膝",
+        "膝盖",
+        "膝关节",
+        "knee"
+      ],
+      "movements": [
+        "深蹲",
+        "杠铃深蹲",
+        "高脚杯深蹲",
+        "弓步",
+        "箭步蹲",
+        "跳箱",
+        "深跳",
+        "squat",
+        "lunge"
+      ]
+    },
+    {
+      "id": "shoulder-overhead",
+      "parts": [
+        "肩",
+        "肩膀",
+        "肩关节",
+        "shoulder"
+      ],
+      "movements": [
+        "推举",
+        "肩推",
+        "过头推举",
+        "引体向上",
+        "卧推",
+        "overhead press",
+        "bench press"
+      ]
+    },
+    {
+      "id": "lower-back-flexion",
+      "parts": [
+        "腰",
+        "下背",
+        "腰椎",
+        "lower back"
+      ],
+      "movements": [
+        "硬拉",
+        "杠铃划船",
+        "仰卧起坐",
+        "卷腹",
+        "deadlift",
+        "barbell row"
+      ]
+    },
+    {
+      "id": "ankle-impact",
+      "parts": [
+        "踝",
+        "脚踝",
+        "ankle"
+      ],
+      "movements": [
+        "跑步",
+        "跳跃",
+        "跳绳",
+        "跳箱",
+        "running",
+        "jump"
+      ]
+    }
+  ]
+}

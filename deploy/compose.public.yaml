@@ -1,0 +1,16 @@
+# Overlay for provisioned hosts only. The bootstrap services keep separate DDL roles.
+services:
+  backend-go:
+    environment:
+      LEFIT_SERVER_ENV: prod
+      LEFIT_SERVER_MODE: release
+      LEFIT_AUTH_COOKIE_SECURE: "true"
+      LEFIT_SERVER_ALLOWED_ORIGINS: ${PUBLIC_ORIGIN:?set PUBLIC_ORIGIN}
+      LEFIT_DATABASE_DSN: "lefit_app:${MYSQL_APP_PASSWORD:?provision lefit_app}@tcp(mysql:3306)/${MYSQL_DATABASE:-lefit}?charset=utf8mb4&parseTime=True&loc=Local"
+      LEFIT_PG_DSN: "postgres://lefit_health:${PG_HEALTH_PASSWORD:?provision lefit_health}@postgres:5432/${POSTGRES_DB:-lefit}?sslmode=disable"
+  ai-service:
+    environment:
+      LEFIT_PG_DSN: "postgres://lefit_ai:${PG_APP_PASSWORD:?provision lefit_ai}@postgres:5432/${POSTGRES_DB:-lefit}?sslmode=disable"
+  frontend:
+    volumes:
+      - ./nginx/nginx.https.conf:/etc/nginx/nginx.conf:ro
