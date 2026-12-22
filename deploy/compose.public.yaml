@@ -92,9 +92,3 @@ services:
   frontend:
     volumes:
       - ./nginx/nginx.https.conf:/etc/nginx/nginx.conf:ro
-      - type: bind
-        source: ./nginx/www-${LEFIT_WWW_REDIRECT:-false}.conf
-        target: /etc/nginx/www.conf
-        read_only: true
-        bind:
-          create_host_path: false

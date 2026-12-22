@@ -264,6 +264,13 @@ services:
     volumes:
       - ${NGINX_CONF:-./nginx/nginx.conf}:/etc/nginx/nginx.conf:ro
       - ${NGINX_CERTS:-./nginx/certs}:/etc/nginx/certs:ro
+      # HTTPS needs this include even when the www alias is disabled.
+      - type: bind
+        source: ./nginx/www-${LEFIT_WWW_REDIRECT:-false}.conf
+        target: /etc/nginx/www.conf
+        read_only: true
+        bind:
+          create_host_path: false
     depends_on:
       backend-go:
         condition: service_healthy
