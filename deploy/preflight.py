@@ -50,7 +50,7 @@ DEEPSEEK_API_KEY LEFIT_AI_EMBEDDING_API_KEY""".split())
     number, url, icon = (env.get("LEFIT_SITE_SECURITY_"+s,"") for s in ("NUMBER","URL","ICON"))
     if number or url or icon:
         m = re.fullmatch(r"[\u4e00-\u9fff]{1,3}公网安备 *([0-9]{14}) *号", number)
-        if not m or icon!="/record.svg" or url!="https://beian.mps.gov.cn/#/query/webSearch?code="+m[1]:
+        if not m or icon!="/record.png" or url!="https://beian.mps.gov.cn/#/query/webSearch?code="+m[1]:
             missing.add("LEFIT_SITE_SECURITY_NUMBER/URL/ICON")
     for k in ("LEFIT_OSS_ENDPOINT","LEFIT_OSS_PUBLIC_ENDPOINT","LEFIT_AI_MODEL_BASE_URL",
               "LEFIT_AI_EMBEDDING_BASE_URL","LEFIT_AI_VISION_BASE_URL","LEFIT_OSS_STS_ENDPOINT"):
@@ -75,20 +75,33 @@ DEEPSEEK_API_KEY LEFIT_AI_EMBEDDING_API_KEY""".split())
     return sorted(missing)
 
 
-def main():
-    args = argparse.ArgumentParser()
-    args.add_argument("--config", type=Path, default=ROOT/".env.example")
-    args.add_argument("--nginx", type=Path, default=ROOT/"nginx/nginx.https.conf")
-    args.add_argument("--certs", type=Path)
-    opts = args.parse_args()
+def read_config(path):
+    """Read plain single-line Compose assignments, never execute shell code."""
     env = {}
-    for line in opts.config.read_text(encoding="utf-8-sig").splitlines():
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
         if not line.strip() or line.lstrip().startswith("#"):
             continue
         key, sep, value = line.partition("=")
         if not sep or key in env or not re.fullmatch("[A-Z0-9_]+", key):
             raise ValueError
-        env[key] = value.strip()
+        value = value.strip()
+        if value.startswith(("'", '"')):
+            if len(value) < 2 or value[-1] != value[0]:
+                raise ValueError
+            value = value[1:-1]
+        else:
+            value = value.split(" #", 1)[0].rstrip()
+        env[key] = value
+    return env
+
+
+def main():
+    args = argparse.ArgumentParser()
+    args.add_argument("--config", type=Path, default=ROOT.parent/".env.example")
+    args.add_argument("--nginx", type=Path, default=ROOT/"nginx/nginx.https.conf")
+    args.add_argument("--certs", type=Path)
+    opts = args.parse_args()
+    env = read_config(opts.config)
     issues = gaps(env,opts.nginx.read_text(encoding="utf8"),opts.certs)
     for key in issues:
         print("CHECK", key)

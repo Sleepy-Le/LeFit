@@ -8,7 +8,7 @@ import LegalArticle from '@/components/legal/LegalArticle.vue'
 const valid = {
   url: 'https://beian.mps.gov.cn/#/query/webSearch?code=00000000000000',
   number: '测公网安备 00000000000000 号',
-  icon: '/record.svg',
+  icon: '/record.png',
 }
 
 beforeEach(() => {

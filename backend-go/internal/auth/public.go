@@ -56,7 +56,7 @@ func siteData(cfg config.SiteConfig, log *slog.Logger) publicSite {
 		match := securityPattern.FindStringSubmatch(cfg.SecurityNumber)
 		n := field("SECURITY_NUMBER", cfg.SecurityNumber, match != nil)
 		url := field("SECURITY_URL", cfg.SecurityURL, match != nil && cfg.SecurityURL == "https://beian.mps.gov.cn/#/query/webSearch?code="+match[1])
-		icon := field("SECURITY_ICON", cfg.SecurityIcon, cfg.SecurityIcon == "/record.svg")
+		icon := field("SECURITY_ICON", cfg.SecurityIcon, cfg.SecurityIcon == "/record.png")
 		if n != "" && url != "" && icon != "" {
 			s.Security = &record{n, url, icon}
 		}

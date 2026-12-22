@@ -1,7 +1,16 @@
 # Environment
 .env
 .env.*
-!.env.example
+!/.env.example
+/.env.production.example
+.env.backups/
+deploy/.state/
+*.pem
+*.key
+*.pfx
+*.p12
+*.sql.gz
+*.rdb
 
 # Go
 backend-go/bin/
@@ -36,5 +45,4 @@ Thumbs.db
 frontend/public/models/wasm/
 
 # Deployment secrets and TLS material
-deploy/.env
 deploy/nginx/certs/

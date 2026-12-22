@@ -30,10 +30,15 @@ class Echo(BaseHTTPRequestHandler):
         self.wfile.write(b"event: done\n\n")
 
 
-def smoke(tmp, backend, tls):
+def smoke(tmp, backend, tls, alias=False):
     nginx = Path(shutil.which("nginx.exe"))
     name = "nginx.https.conf" if tls else "nginx.conf"
     conf = (Path(__file__).parent / "nginx" / name).read_text(encoding="utf8")
+    if tls:
+        assert conf.count("server_name lefit.cyou;") == 2
+        www = Path(__file__).parent / "nginx" / ("www-true.conf" if alias else "www-false.conf")
+        assert conf.count("include /etc/nginx/www.conf;") == 2
+        conf = conf.replace("include /etc/nginx/www.conf;", www.read_text(encoding="utf8"))
     for a, b in {
         "/etc/nginx/mime.types": (nginx.parent/"conf/mime.types").as_posix(),
         "/etc/nginx/certs/": "certs/",
@@ -54,7 +59,7 @@ def smoke(tmp, backend, tls):
     ctx = ssl.create_default_context(cafile=str(tmp/"certs/fullchain.pem"))
     backend.ack.clear()
 
-    def get(path, secure=tls, host="localhost", body=None):
+    def get(path, secure=tls, host="lefit.cyou" if tls else "localhost", body=None):
         conn = (http.client.HTTPSConnection("127.0.0.1",34968,timeout=5,context=ctx)
                 if secure else http.client.HTTPConnection("127.0.0.1",34967,timeout=5))
         try:
@@ -80,7 +85,14 @@ def smoke(tmp, backend, tls):
             raise RuntimeError("gateway unavailable")
         if tls:
             status, headers, _ = get("/path",False)
-            assert status==301 and headers["Location"]=="https://localhost/path"
+            assert status==301 and headers["Location"]=="https://lefit.cyou/path"
+            for secure in (False, True):
+                status, headers, _ = get("/path?q=1", secure, "www.lefit.cyou")
+                if alias:
+                    assert status == 301 and headers["Location"] == "https://lefit.cyou/path?q=1"
+                else:
+                    assert status == 421
+                assert get("/", secure, "lefit.cyou.invalid")[0] == 421
             assert get("/",False,"untrusted.invalid")[0]==421
             assert get("/",True,"untrusted.invalid")[0]==421
         status, headers, _ = get("/")
@@ -122,5 +134,6 @@ if __name__=="__main__":
         try:
             for secure in [False,True]:
                 smoke(tmp,server,secure)
+            smoke(tmp,server,True,alias=True)
         finally:
             server.shutdown()

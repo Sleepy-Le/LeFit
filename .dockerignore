@@ -27,7 +27,11 @@ docs
 
 .env
 .env.*
-!.env.example
 
-deploy/.env
+**/.env
+**/.env.*
+.env.backups
+deploy/.state
+**/*.pem
+**/*.key
 deploy/nginx/certs

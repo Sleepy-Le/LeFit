@@ -21,7 +21,7 @@ import { failed, loadSite, site } from '@/legal/site'
         target="_blank"
         rel="noopener noreferrer"
       >
-        <img src="/record.svg" width="18" height="18" alt="">{{
+        <img :src="site.public_security_record.icon" width="18" height="18" alt="">{{
           site.public_security_record.number
         }}
       </a>

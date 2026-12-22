@@ -7,14 +7,14 @@
 | 项目 | 本机隔离 | 正式环境必须核对 |
 |---|---|---|
 | 入口 | HTTP 仅用 localhost，回环假上游与测试证书 | 仅公开 Nginx 80、443。禁公网管理面、容器 API、数据库、缓存与监控。只放行授权管理网络，按 IPv4、IPv6 和云防火墙复核 |
-| 编排 | compose.yaml，开发身份和单次凭证 | 需单独创建运行角色，叠加 compose.public.yaml，复核映射。初始化和迁移仍需受控账号。禁止拿开发环境直接切流 |
+| 编排 | compose.yaml，开发身份和单次凭证 | 叠加 compose.public.yaml，核对一次性授权任务及运行角色权限。初始化和迁移仍需受控账号。禁止拿开发环境直接切流 |
 | 身份 | 仅合成用户。密码在表单内，访问令牌只在内存 | release、prod、单一 HTTPS 来源、无通配或末尾斜杠。Secure、HttpOnly、SameSite Lax 或 Strict，刷新 Cookie Path=/api/v1/auth，不设置共享父域 |
 | 数据处理 | 模型、对象存储、相机用替身或明确隔离实例 | LEFIT_PRIVACY_PROCESSORS 默认空。合同、地域、训练使用、删除和用户告知核实后才可按实际用途逐项配置 ai、photo、vision、memory。先核后台索引、知识入库与启动态探针，开关不能代替网络出口控制 |
 | 备案与联系 | 仅测试件，公安字段留空 | 核实 LEFIT_SITE_OPERATOR、LEFIT_SITE_ICP、LEFIT_SITE_EMAIL、LEFIT_SITE_FEEDBACK。检查中部页脚指向 [工信部](https://beian.miit.gov.cn/)，邮箱有人值守。按[备案管理办法第十三条](https://www.miit.gov.cn/zcfg/xxtxl/art/2024/art_7c8cc677bfb7433e93e31bbad81142ef.html)核对展示位置。不能据测试件确认实际备案 |
 
-公安联网备案后续由负责人另行核实。未配置时 LEFIT_SITE_SECURITY_NUMBER、LEFIT_SITE_SECURITY_URL、LEFIT_SITE_SECURITY_ICON 三项均空。取得真实资料后，编号按属地加“公网安备”、14 位数字和“号”填写，链接必须是 `https://beian.mps.gov.cn/#/query/webSearch?code=` 加同一串数字，图标仅用已核实的本地 /record.svg。复核 GET /api/v1/public/site 和匿名、登录、注册、用户首页 DOM，任一项缺失或不安全均无文字、图片、链接和占位。禁止嵌入脚本。
+公安联网备案后续由负责人另行核实。未配置时 LEFIT_SITE_SECURITY_NUMBER、LEFIT_SITE_SECURITY_URL、LEFIT_SITE_SECURITY_ICON 三项均空。取得真实资料后，编号按属地加“公网安备”、14 位数字和“号”填写，链接必须是 `https://beian.mps.gov.cn/#/query/webSearch?code=` 加同一串数字，图标仅用已核实的本地 /record.png。复核 GET /api/v1/public/site 和匿名、登录、注册、用户首页 DOM，任一项缺失或不安全均无文字、图片、链接和占位。禁止嵌入脚本。
 
-在 deploy 下执行以下只读预检。第一条故意使用示例，应提示缺口并退出 1。第二条使用隔离配置，需指定对应的证书目录及实际挂载的 HTTPS 文件。只支持每行一个无引号 KEY=VALUE，不展开变量，禁止同键重复。配置解析失败退出非零。启动前还要核对进程环境覆盖、容器实际选用的文件和证书有效性。
+在 deploy 下执行以下只读预检。第一条故意使用示例，应提示缺口并退出 1。第二条使用隔离配置，需指定对应的证书目录及实际挂载的 HTTPS 文件。每行一个 KEY=VALUE，可用成对单引号或双引号，不展开变量，禁止同键重复。配置解析失败退出非零。启动前还要核对进程环境覆盖、容器实际选用的文件和证书有效性。
 
 ```powershell
 python preflight.py
@@ -28,7 +28,7 @@ node --test log-archive.test.mjs
 
 ## 二、网关与证书
 
-1. 确认域名控制权与 DNS。将 nginx/nginx.https.conf 两处 server_name 从 localhost 同步改为唯一核准域名，不含协议、端口、通配符。PUBLIC_ORIGIN 与之精确匹配。正式叠加文件固定挂载该配置。NGINX_CERTS 指向目录，只读挂载为 /etc/nginx/certs。fullchain.pem 为完整链，privkey.pem 为对应私钥，私钥仅证书服务和必要网关进程可读。禁止纳入构建上下文或工单。
+1. 确认域名控制权与 DNS。nginx/nginx.https.conf 两处 server_name 使用 lefit.cyou，不含协议、端口、通配符。PUBLIC_ORIGIN 与之精确匹配。正式叠加文件固定挂载该配置。NGINX_CERTS 指向目录，只读挂载为 /etc/nginx/certs。fullchain.pem 为完整链，privkey.pem 为对应私钥，私钥仅证书服务和必要网关进程可读。禁止纳入构建上下文或工单。
 2. 到期提前 30、14、7 天告警。由授权证书任务使用受限 DNS 权限完成续期，本配置未开放 HTTP 验证目录。先在隔离环境验证域名、链、有效期、私钥匹配和 nginx -t。持有上一个有效版本，原子替换目录内成对文件，再经审批平滑重载。核对新 TLS 握手、序列号、SSE 连接和健康探针。失败保留旧进程，回置有效证书并复验，泄露的证书不得回用。开启 HSTS 一年并覆盖子域前确认所有子域都支持 HTTPS。
 3. GET /gateway-health 只供容器内回环探测入口文件，不能证明 Go、数据库或 AI 就绪。Go 8080 的 /healthz、/readyz 与 Python 8090 探针应在内网分别检查。Go 就绪检查可能写 OSS 测试对象，禁止拿真实桶跑本地验收。普通请求走 /api/，内部 /internal/ 返回 404。HTTPS 入口未知 Host 返回 421，HTTP 合法域名跳转 301，禁止通过明文入口提交密码或携带私密查询参数。
 4. 入口覆盖 Forwarded、X-Real-IP、X-Forwarded-For、X-Request-ID，Go 仅信 172.28.0.10 的 X-Real-IP。内部 8081 只接受 172.28.0.11/32 加内部密钥。变更网段同步调整 Compose、Go 和防火墙。新增 CDN 时先限制源站只能由核准节点直达，仅为官方公布的具体网段配置 set_real_ip_from 和指定真实地址头，按链路核实 real_ip_recursive，再覆盖向 Go 发送的头。复核多级、直连、IPv6 和共享出口，不能信任全网或整个容器网段。
@@ -39,7 +39,7 @@ node --test log-archive.test.mjs
 
 - 初始化不再提升同名 USER。冲突时停下，核对 ADMIN_USERNAME、角色、历史初始化和异常权限变动。单一 ADMIN 重跑不会重置密码。首次管理员用独立随机名称与 16–72 字节随机密码，登录后按受控流程更换，禁用样例值。日常账号与管理员分离，不得通过重跑种子脚本提权。
 - 由秘密管理系统注入，限制宿主、Docker 管理组、环境文件及备份访问。JWT、内部鉴权、数据库、模型、OSS、归档、备份分别用独立密钥。配置目前仍含容器环境注入，拥有 inspect 权限即可接触敏感配置。禁止共享终端记录、完整日志或配置展开。数据库连接串中保留字符需编码，预检采取简单安全字符集。
-- 分离 MYSQL_USER 迁移角色与 lefit_app，后者只授目标库所需表的读写，不给全局、FILE、授权或 DDL。按表收窄，审计表仅允许必要写入与受控查询。POSTGRES_USER 只给初始化进程，lefit_health 只连接并检查扩展，lefit_ai 非所有者、非超级用户、无 BYPASSRLS、无建表权限，仅 schema 使用及知识表、personal_memory_v1 所需 DML。核对 ENABLE/FORCE RLS、每事务设置 lefit.owner。RLS 依赖可信服务正确设置用户上下文。先在隔离副本测试跨用户和清理。叠加文件不自动建角色，不要给运行身份补超管权限来消除报错。
+- 分离 MYSQL_USER 迁移角色与 lefit_app，后者只授目标库所需表的读写，不给全局、FILE、授权或 DDL。按表收窄，审计表仅允许必要写入与受控查询。POSTGRES_USER 只给初始化进程，lefit_health 只连接并检查扩展，lefit_ai 非所有者、非超级用户、无 BYPASSRLS、无建表权限，仅 schema 使用及知识表、personal_memory_v1 所需 DML。核对 ENABLE/FORCE RLS、每事务设置 lefit.owner。RLS 依赖可信服务正确设置用户上下文。先在隔离副本测试跨用户和清理。生产叠加文件中的 mysql-grants 和 pg-grants 会在迁移完成后创建缺失角色并授权，不更改已有密码或主动回收已有权限。核对旧库角色及实际授权，不要给运行身份补超管权限来消除报错。
 - Redis DB0 检查点、DB1 Go 缓存和限额、DB2 公共检索。逻辑库与单一 bridge 无法提供强隔离。上线前落地服务间防火墙、Redis 身份和最小命令/键权限，必要时分实例。当前容器内 PG sslmode=disable，内部 HTTP 和 Redis 也缺传输保护，跨主机必须先补加密与认证。
 - 密码采用 bcrypt，不能把哈希当成健康字段加密。当前业务正文及 JSON 可被数据库授权读取。正式先核实数据库与缓存卷、宿主交换区、OSS、快照及临时文件加密。对敏感字段单独评估信封加密、查询索引和删除影响，由独立 KMS 管主密钥、按版本授权解封，数据库账号不能取主密钥。字段级加密没有在本批落地，须完成风险处置再评审。
 - 轮换先登记代次、依赖、回收时间及回退条件。数据库先配新凭据并用新连接校验，模型/OSS 新凭据最小探测后撤旧。内部密钥当前为单值，排空任务并同步换 Go/Python。JWT 切换会令旧访问令牌失效，泄露时还要撤销刷新族并处理限流摘要重置窗口。归档和备份按代次分目录，保留旧解密权限至到期核销。疑似泄露不得回滚到旧密钥。
@@ -99,3 +99,11 @@ node log-archive.mjs check $EpochDir $KeyFile $RequestId
 3. 按[阶段 24 操作手册](phase-24-operations.md)和 rights/cleanup.go 锁定所有者，保留原回执、必要线程及定位，重放删除或合并任务。撤销旧刷新令牌和下载许可，换 JWT 密钥，重放撤回与索引失效。PG、三个 Redis 库、OSS 版本和迟到上传均要重新清理，不能沿用旧 reviewed 状态。
 4. 核查注销者账号、访问、刷新、导出和私有各区均不可读，未注销对照用户及公共资料完整，清理失败可追踪、到期复扫、处理商及例外已登记。先恢复受限内部探针，再按授权逐步恢复业务。注销硬删、令牌撤销、过期归档销毁和已发给外部的请求无法撤销。不得以恢复快照让已注销账户复活。
 5. 本地复演仅用专属 MySQL、Redis，开启 LEFIT_PHASE24_LAB 与 LEFIT_RIGHTS_RESTORE 执行 TestRightsLab，禁用浏览器开关。该测试会建立恢复库和改变测试任务到期时间，绝不可指向日常实例。实测边界见[验收记录](phase-25-acceptance.md)。
+
+### 登录提示“请求来源不被允许”（403 / AUTH_ORIGIN_REJECTED）
+
+主域名为 https://lefit.cyou。生产在根目录 `.env.production.example` 设置 `PUBLIC_ORIGIN=https://lefit.cyou`，无尾斜杠。生产 Go 只接受一个 HTTPS 来源，检查运行配置可用 `docker compose --env-file .env.production.example -f deploy/compose.yaml -f deploy/compose.public.yaml -p lefit exec backend-go printenv LEFIT_SERVER_ALLOWED_ORIGINS`。本地不要修改开发来源。
+
+按[Git 部署指南](git-deploy.md)更新。只有在 DNS、证书均覆盖 www.lefit.cyou 时才设 `LEFIT_WWW_REDIRECT=true`，Compose 将 www-true.conf 挂载为 /etc/nginx/www.conf，启用别名跳转。默认仅接受 lefit.cyou，别名返回 421。若由外层代理终止 TLS，在外层同步规范域名和原协议，不得循环跳转。
+
+用 curl -I 检查主站 HTTP 跳转到同路径 HTTPS，HTTPS 首页返回 200。启用别名后检查 www 两种协议均跳转至主站 HTTPS 且保留路径和查询参数。确认浏览器登录 Origin 和后端配置一致，勿在 HTTP 页面提交密码。

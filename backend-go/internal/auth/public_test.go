@@ -43,7 +43,7 @@ import (
 )
 
 func fixtureSite() config.SiteConfig {
-	return config.SiteConfig{Operator: "测试站点", Email: "test@example.invalid", ICP: "测ICP备00000000号-1", SecurityNumber: "测公网安备 00000000000000 号", SecurityURL: "https://beian.mps.gov.cn/#/query/webSearch?code=00000000000000", SecurityIcon: "/record.svg"}
+	return config.SiteConfig{Operator: "测试站点", Email: "test@example.invalid", ICP: "测ICP备00000000号-1", SecurityNumber: "测公网安备 00000000000000 号", SecurityURL: "https://beian.mps.gov.cn/#/query/webSearch?code=00000000000000", SecurityIcon: "/record.png"}
 }
 
 func TestPublicAllowlist(t *testing.T) {

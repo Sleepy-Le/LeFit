@@ -1,16 +1,100 @@
-# Overlay for provisioned hosts only. The bootstrap services keep separate DDL roles.
+# Production only. The migration containers keep the schema-owner credentials.
 services:
+  mysql-grants:
+    image: mysql:8.0.36@sha256:a532724022429812ec797c285c1b540a644c15e248579c6bfdf12a8fbaab4964
+    network_mode: service:mysql
+    depends_on:
+      mysql-migrate:
+        condition: service_completed_successfully
+    restart: "no"
+    environment:
+      MYSQL_PWD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-lefit}
+      APP_PASSWORD: ${MYSQL_APP_PASSWORD:?set MYSQL_APP_PASSWORD}
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        case "$$APP_PASSWORD" in *[!A-Za-z0-9_.-]*) echo "Invalid MYSQL_APP_PASSWORD format" >&2; exit 1;; esac
+        db() { mysql -h127.0.0.1 -uroot -N -B "$$MYSQL_DATABASE"; }
+        grants=$$(db <<'SQL'
+        SELECT CONCAT('GRANT ', IF(TABLE_NAME='admin_audit_logs','SELECT,INSERT','SELECT,INSERT,UPDATE,DELETE'),
+          ' ON ', sys.quote_identifier(TABLE_SCHEMA), '.', sys.quote_identifier(TABLE_NAME),
+          ' TO ''lefit_app''@''%'';')
+        FROM information_schema.tables WHERE TABLE_SCHEMA=DATABASE()
+          AND TABLE_TYPE='BASE TABLE' AND TABLE_NAME!='schema_migrations';
+        SQL
+        )
+        test -n "$$grants"
+        db <<SQL
+        CREATE USER IF NOT EXISTS 'lefit_app'@'%' IDENTIFIED BY '$$APP_PASSWORD';
+        $$grants
+        SQL
+        MYSQL_PWD="$$APP_PASSWORD" mysql -h127.0.0.1 -ulefit_app "$$MYSQL_DATABASE" -e 'SELECT 1 FROM users LIMIT 0'
+
+  pg-grants:
+    image: pgvector/pgvector:pg16@sha256:484e838076e04939d27d3e176e91c86eea96236126023be8d3059761122e579f
+    networks: [lefit]
+    depends_on:
+      pg-init:
+        condition: service_completed_successfully
+    restart: "no"
+    environment:
+      PGHOST: postgres
+      PGUSER: ${POSTGRES_USER:-lefit}
+      PGDATABASE: ${POSTGRES_DB:-lefit}
+      PGPASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      APP_PASSWORD: ${PG_APP_PASSWORD:?set PG_APP_PASSWORD}
+      HEALTH_PASSWORD: ${PG_HEALTH_PASSWORD:?set PG_HEALTH_PASSWORD}
+      KB_TABLE: kb_chunks_${LEFIT_AI_KB_TABLE_VERSION:-v1}
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        psql -Xq -v ON_ERROR_STOP=1 <<'SQL'
+        \getenv app APP_PASSWORD
+        \getenv health HEALTH_PASSWORD
+        \getenv kb KB_TABLE
+        SELECT format('CREATE ROLE %I LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS PASSWORD %L', name, pass)
+        FROM (VALUES ('lefit_ai', :'app'), ('lefit_health', :'health')) AS roles(name,pass)
+        WHERE NOT EXISTS (SELECT FROM pg_roles WHERE rolname=name)
+        \gexec
+        DO 'BEGIN
+          IF EXISTS (SELECT FROM pg_roles WHERE rolname IN (''lefit_ai'',''lefit_health'')
+            AND (rolsuper OR rolbypassrls OR rolcreatedb OR rolcreaterole)) THEN
+            RAISE EXCEPTION ''Unsafe PostgreSQL application role'';
+          END IF;
+        END';
+        GRANT CONNECT ON DATABASE :"DBNAME" TO lefit_ai, lefit_health;
+        GRANT USAGE ON SCHEMA public TO lefit_ai;
+        GRANT SELECT,INSERT,UPDATE,DELETE ON public.:"kb", public.personal_memory_v1 TO lefit_ai;
+        SQL
+        PGPASSWORD="$$APP_PASSWORD" psql -Xq -U lefit_ai -c 'SELECT 1 FROM personal_memory_v1 LIMIT 0'
+        PGPASSWORD="$$HEALTH_PASSWORD" psql -Xq -U lefit_health -c 'SELECT 1'
+
   backend-go:
+    depends_on:
+      mysql-grants:
+        condition: service_completed_successfully
+      pg-grants:
+        condition: service_completed_successfully
     environment:
       LEFIT_SERVER_ENV: prod
       LEFIT_SERVER_MODE: release
       LEFIT_AUTH_COOKIE_SECURE: "true"
       LEFIT_SERVER_ALLOWED_ORIGINS: ${PUBLIC_ORIGIN:?set PUBLIC_ORIGIN}
-      LEFIT_DATABASE_DSN: "lefit_app:${MYSQL_APP_PASSWORD:?provision lefit_app}@tcp(mysql:3306)/${MYSQL_DATABASE:-lefit}?charset=utf8mb4&parseTime=True&loc=Local"
-      LEFIT_PG_DSN: "postgres://lefit_health:${PG_HEALTH_PASSWORD:?provision lefit_health}@postgres:5432/${POSTGRES_DB:-lefit}?sslmode=disable"
+      LEFIT_DATABASE_DSN: "lefit_app:${MYSQL_APP_PASSWORD:?set MYSQL_APP_PASSWORD}@tcp(mysql:3306)/${MYSQL_DATABASE:-lefit}?charset=utf8mb4&parseTime=True&loc=Local"
+      LEFIT_PG_DSN: "postgres://lefit_health:${PG_HEALTH_PASSWORD:?set PG_HEALTH_PASSWORD}@postgres:5432/${POSTGRES_DB:-lefit}?sslmode=disable"
   ai-service:
+    depends_on:
+      pg-grants:
+        condition: service_completed_successfully
     environment:
-      LEFIT_PG_DSN: "postgres://lefit_ai:${PG_APP_PASSWORD:?provision lefit_ai}@postgres:5432/${POSTGRES_DB:-lefit}?sslmode=disable"
+      LEFIT_PG_DSN: "postgres://lefit_ai:${PG_APP_PASSWORD:?set PG_APP_PASSWORD}@postgres:5432/${POSTGRES_DB:-lefit}?sslmode=disable"
   frontend:
     volumes:
       - ./nginx/nginx.https.conf:/etc/nginx/nginx.conf:ro
+      - type: bind
+        source: ./nginx/www-${LEFIT_WWW_REDIRECT:-false}.conf
+        target: /etc/nginx/www.conf
+        read_only: true
+        bind:
+          create_host_path: false

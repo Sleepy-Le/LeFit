@@ -51,7 +51,7 @@ async def run_evaluation(table_version: str) -> dict[str, Any]:
     dataset = yaml.safe_load(CASES_PATH.read_text(encoding="utf-8"))
     dataset_hash = hashlib.sha256(CASES_PATH.read_bytes()).hexdigest()[:12]
     settings = Settings(
-        _env_file=(ROOT.parent / ".env", ROOT / ".env"),
+        _env_file=ROOT.parent / ".env",
         kb_table_version=table_version,
     )
     table = f"kb_chunks_{table_version}"

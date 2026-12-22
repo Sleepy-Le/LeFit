@@ -1,5 +1,7 @@
 # LeFit
 
+[本机测试与 lefit.cyou 服务器 Git 部署指南](docs/git-deploy.md)
+
 ## 阶段 25 · 公开注册上线准备
 
 先查[阶段 25 验收与未决项](docs/phase-25-acceptance.md)和[公开站点运行手册](docs/public-site-runbook.md)。保留公开注册。当前 MySQL 000024、PG v1，隐私政策版本 2026-12-19.25，旧版本需重新阅读确认，不会自动开启分项授权。正式环境需要独立运行角色、HTTPS 域名和外部归档作业。
@@ -8,7 +10,7 @@
 
 ## 阶段 22 分项授权与照片
 
-先备份，配套更新前端、Go 和 Python。在 backend-go 对目标开发库执行 `go run ./cmd/migrate up` 至 MySQL 000022。PG 表不变。公开注册保留，旧账号重新阅读隐私政策，功能用途默认关闭。在「分项授权」选择用途，长期记忆仍可另行清空。生产的 `LEFIT_PRIVACY_PROCESSORS` 留空时不开放外部用途。开发环境仅用合成资料和隔离服务。详见[验收及恢复](docs/phase-22-acceptance.md)、[数据清单](docs/privacy-data-map.md)和[影响评估](docs/privacy-impact-assessment.md)。
+先备份，配套更新前端、Go 和 Python。在 backend-go 对目标开发库执行 `uv run --no-project --env-file ../.env -- go run ./cmd/migrate up` 至 MySQL 000022。PG 表不变。公开注册保留，旧账号重新阅读隐私政策，功能用途默认关闭。在「分项授权」选择用途，长期记忆仍可另行清空。生产的 `LEFIT_PRIVACY_PROCESSORS` 留空时不开放外部用途。开发环境仅用合成资料和隔离服务。详见[验收及恢复](docs/phase-22-acceptance.md)、[数据清单](docs/privacy-data-map.md)和[影响评估](docs/privacy-impact-assessment.md)。
 
 健身助手项目。已接续桌面今日工作区，阶段 20 增加公开注册确认、法律与帮助和操作前风险提示。功能包括账号与档案、器械、五类 Agent 聊天、私有知识库、饮食识别与 DIY 打卡、浏览器本地姿态教练、每日状态和运行治理。
 
@@ -30,18 +32,18 @@
 
 ## 阶段 20 · 公开注册和站点资料
 
-先备份，使用匹配的 Go 和前端版本。配置测试库后，在 backend-go 运行 `go run ./cmd/migrate up` 至 MySQL 000021，PG 保持 v1。新注册必须分别确认协议、已阅读隐私政策和成年声明。仍开放普通 USER 注册，无邀请或手机要求。旧用户登录后只补缺失版本，可拒绝并退出。详情见[接口及复验](docs/phase-20-acceptance.md)。
+先备份，使用匹配的 Go 和前端版本。配置测试库后，在 backend-go 运行 `uv run --no-project --env-file ../.env -- go run ./cmd/migrate up` 至 MySQL 000021，PG 保持 v1。新注册必须分别确认协议、已阅读隐私政策和成年声明。仍开放普通 USER 注册，无邀请或手机要求。旧用户登录后只补缺失版本，可拒绝并退出。详情见[接口及复验](docs/phase-20-acceptance.md)。
 
 访客从登录页底部「法律与帮助」进入 `/legal`，也可直接访问 `/legal/terms`、`/legal/privacy`、`/legal/sensitive`、`/legal/ai`、`/legal/safety`。注册页「查看」可就地阅读，Esc 返回。30 分钟内同标签页刷新恢复用户名、邮箱，密码和勾选需重填。进入用户首页后页脚仍可查看文件或联系运营者。
 
-本地按根目录 `.env.example` 将下列值注入 Go 环境，Compose 参考 `deploy/.env.example`。仅填写有权披露且已核实的信息。每次更改需重启或重建后端，检查启动日志中的 `LEFIT_SITE_` 字段名和 `GET /api/v1/public/site`。不要把私钥、内部地址、HTML 或脚本填入公开项。
+本地 Go、AI 和 Compose 统一读取根目录 `.env`，生产 Compose 通过 --env-file 读取根目录 `.env.production.example`。仅填写有权披露且已核实的信息。每次更改需重启或重建后端，检查启动日志中的 `LEFIT_SITE_` 字段名和 `GET /api/v1/public/site`。不要把私钥、内部地址、HTML 或脚本填入公开项。
 
 | 环境变量 | 取值与自检 |
 |---|---|
 | `LEFIT_SITE_OPERATOR` | 运营者公开名称，纯文本。缺失或格式不符时记录警告 |
 | `LEFIT_SITE_EMAIL` | 有人值守的公开邮箱。用于条款解释、投诉、举报、申诉和隐私请求。上线前实测收发并确认人工答复目标 |
 | `LEFIT_SITE_ICP` | 真实完整 ICP 备案号，含属地和站点后缀。链接固定指向工信部。当前未提供，不填演示值 |
-| `LEFIT_SITE_SECURITY_NUMBER`、`LEFIT_SITE_SECURITY_URL`、`LEFIT_SITE_SECURITY_ICON` | 公安备案预留，默认三项都留空。完整时仅接受属地加“公网安备”、14 位数字和“号”，查询地址须为 `https://beian.mps.gov.cn/#/query/webSearch?code=` 加同一串数字，图标仅接受 `/record.svg` 本地通用盾形图。正式使用前核实要求和素材。任一缺失或不符整组隐藏 |
+| `LEFIT_SITE_SECURITY_NUMBER`、`LEFIT_SITE_SECURITY_URL`、`LEFIT_SITE_SECURITY_ICON` | 公安备案预留，默认三项都留空。完整时仅接受属地加“公网安备”、14 位数字和“号”，查询地址须为 `https://beian.mps.gov.cn/#/query/webSearch?code=` 加同一串数字，图标仅接受 `/record.png` 本地图标。正式使用前核实要求和素材。任一缺失或不符整组隐藏 |
 
 启动告警不阻断本地开发。生产使用前须核实运营信息、联系渠道、服务商与保存规则等[待办](docs/phase-20-acceptance.md#运营核对)。管理员核实未成年人误用后，进入「用户管理」禁用该账号，另行核查在途处理和既有数据，按反馈渠道处理纠正或申诉。
 
@@ -72,7 +74,7 @@ docs/          架构、数据模型、SSE、错误码、兼容性矩阵、阶�
 
 - Go 1.27.3、Node 24.15.0 / npm 11.12.1、Python 3.13 + uv（本项目验证使用 uv 0.12.17）。
 - MySQL 8.0.36；PostgreSQL 16 + pgvector；Redis Stack 7.x（`langgraph-checkpoint-redis` 需要 RediSearch）。
-- 阿里云 OSS 私有 bucket、RAM 子账号（STS AssumeRole）；bucket 不得公开读或开启静态网站托管。Bucket CORS 只放行前端实际来源（本机 `http://localhost` 或生产 `PUBLIC_ORIGIN`），允许 `PUT`/`GET`/`HEAD`，不要使用 `*` 来源。
+- 阿里云 OSS 私有 bucket、RAM 子账号（STS AssumeRole）；bucket 不得公开读或开启静态网站托管。Bucket CORS 只放行实际来源（本机 Docker 为 `http://localhost`，Vite 为 `http://localhost:5173`，生产为 `PUBLIC_ORIGIN`）。允许 `PUT`/`POST`/`GET`/`HEAD`，暴露 `ETag` 和 `x-oss-request-id`，以支持浏览器分片上传。
 - 文本模型：DeepSeek 兼容的 OpenAI Chat Completions 接口；视觉与 Embedding：阿里云百炼兼容接口（模型名可配置）。
 - 容器部署需要 Docker Engine 与 Docker Compose v2+（本机验证使用 Docker 29.9.3 / Compose v5.7.1）。
 
@@ -83,18 +85,17 @@ docs/          架构、数据模型、SSE、错误码、兼容性矩阵、阶�
 Compose 是单机部署基线：只有 Nginx 发布 `80`/`443`；MySQL、Redis、PostgreSQL、Python 与 Go 内部接口都不发布宿主端口。`docker compose up -d` 会先执行一次性迁移、pgvector 表初始化和管理员初始化，再启动 API、AI 与前端。
 
 ```powershell
-cd deploy
-Copy-Item .env.example .env
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
-编辑 `deploy/.env`，至少填写：
+编辑根目录 `.env`，至少填写：
 
 ```text
 MYSQL_ROOT_PASSWORD / MYSQL_PASSWORD
 POSTGRES_PASSWORD
 LEFIT_AUTH_JWT_SECRET（≥32 字符）
 LEFIT_AI_INTERNAL_SECRET（≥32 字符）
-ADMIN_PASSWORD（≥8 字符）
+ADMIN_PASSWORD（16–72 字节）
 DEEPSEEK_API_KEY
 LEFIT_AI_EMBEDDING_API_KEY
 LEFIT_OSS_ENDPOINT / LEFIT_OSS_PUBLIC_ENDPOINT / LEFIT_OSS_REGION
@@ -105,8 +106,8 @@ LEFIT_OSS_ACCESS_KEY_ID / LEFIT_OSS_ACCESS_KEY_SECRET
 `LEFIT_AI_EMBEDDING_API_KEY` 缺失时 AI 服务会启动失败（不写入半成品索引）。`LEFIT_AI_VISION_API_KEY` 可留空启动，但食物/物品图片识别会返回明确的配置缺失错误，不会伪造识别结果。
 
 ```powershell
-docker compose up -d
-docker compose ps
+docker compose --env-file .env -f deploy/compose.yaml up -d --build
+docker compose --env-file .env -f deploy/compose.yaml ps
 ```
 
 首次构建会拉取固定版本的基础镜像。若网络无法直连 Docker Hub，请配置镜像加速器后重试；不要改用 `latest`。
@@ -122,68 +123,63 @@ docker compose ps
 检查初始化结果：
 
 ```powershell
-docker compose logs mysql-migrate
-docker compose logs admin-init
-docker compose logs pg-init
-docker compose logs -f backend-go
+docker compose --env-file .env -f deploy/compose.yaml logs mysql-migrate
+docker compose --env-file .env -f deploy/compose.yaml logs admin-init
+docker compose --env-file .env -f deploy/compose.yaml logs pg-init
+docker compose --env-file .env -f deploy/compose.yaml logs -f backend-go
 ```
 
-打开 `http://localhost`。管理员账号为 `deploy/.env` 中的 `ADMIN_USERNAME` / `ADMIN_PASSWORD`；普通用户可自行注册。`http://localhost` 被浏览器视为安全上下文，本机验证摄像头不需要证书。
+打开 `http://localhost`。管理员账号为 根目录 `.env` 中的 `ADMIN_USERNAME` / `ADMIN_PASSWORD`；普通用户可自行注册。`http://localhost` 被浏览器视为安全上下文，本机验证摄像头不需要证书。
 
-本机端口冲突时：`443` 被占用可把 `deploy/.env` 的 `LEFIT_HTTPS_PORT` 改为 `18443` 等空闲端口；`80` 被占用则同时把 `LEFIT_HTTP_PORT` 改为 `18081`，并把 `PUBLIC_ORIGIN` 改成 `http://localhost:18081`（两者必须一致）。
+本机端口冲突时：`443` 被占用可把 根目录 `.env` 的 `LEFIT_HTTPS_PORT` 改为 `18443` 等空闲端口；`80` 被占用则同时把 `LEFIT_HTTP_PORT` 改为 `18081`，并把 `PUBLIC_ORIGIN` 改成 `http://localhost:18081`（两者必须一致）。
 
 停止（保留数据卷）：
 
 ```powershell
-docker compose down
+docker compose --env-file .env -f deploy/compose.yaml down
 ```
 
 ### 生产 HTTPS
 
-先按[阶段 25 运行手册](docs/public-site-runbook.md)核验正式角色、归档和缺项，叠加 deploy/compose.public.yaml，并将 HTTPS 配置中两处 server_name 改成已核验域名。非 localhost 的摄像头必须使用 HTTPS。将证书放到：
+服务器使用[Git 部署指南](docs/git-deploy.md)，核对[运行手册](docs/public-site-runbook.md)。主域名 lefit.cyou 已配置。非 localhost 的摄像头必须使用 HTTPS。将证书放到：
 
 ```text
 deploy/nginx/certs/fullchain.pem
 deploy/nginx/certs/privkey.pem
 ```
 
-在 `deploy/.env` 中同时修改：
+通过安全通道把根目录 `.env.production.example` 上传到服务器仓库根目录，同名保存。它包含真实密钥，禁止提交 Git。已有环境先核对卷和账号并备份。首次部署和每次 Git 更新后均在仓库根目录执行以下原生命令。
 
-```text
-PUBLIC_ORIGIN=https://lefit.example.com
-LEFIT_SERVER_ENV=prod
-LEFIT_AUTH_COOKIE_SECURE=true
-NGINX_CONF=./nginx/nginx.https.conf
+```bash
+docker compose --env-file .env.production.example -f deploy/compose.yaml -f deploy/compose.public.yaml config --quiet
+docker compose --env-file .env.production.example -f deploy/compose.yaml -f deploy/compose.public.yaml up -d --build
+docker compose --env-file .env.production.example -f deploy/compose.yaml -f deploy/compose.public.yaml ps -a
 ```
 
-然后重新启动：
-
-```powershell
-docker compose up -d
-```
+生产叠加配置中的 mysql-grants、pg-grants 在迁移完成后初始化应用权限，成功退出属正常。更新前手动备份并在干净的 master 分支执行 `git pull --ff-only origin master`。证书命名、检查、备份和回退见[部署指南](docs/git-deploy.md)。
 
 `nginx.https.conf` 将 80 端口 301 跳转到 HTTPS，启用 TLS 1.2/1.3 与 HSTS，并为 MediaPipe 放开 CSP 的 `wasm-unsafe-eval`。`PUBLIC_ORIGIN` 必须是精确来源、不能带末尾斜杠或通配符。
 
 ## 配置说明
 
-- 容器部署使用 `deploy/.env.example` → `deploy/.env`；本地非容器开发使用根目录 `.env.example` → `.env`。两者不要混用。
+- 根目录 `.env` 用于本地，`.env.production.example` 含实际生产密钥，两者均禁止提交。
 - `.env.example` 只含变量名、说明与占位符；不要提交真实密钥、密码或证书。
 - 必填项在 Compose 中使用 `:?` 强制校验，缺失时 `docker compose up` 直接失败，不会带默认密钥启动。
 - 容器内主机名固定：`mysql`、`postgres`、`redis`、`ai-service`、`backend-go`。Go 公开监听 `:8080`、内部监听 `:8081`；Python 与 Go 内部接口只在 `172.28.0.0/16` 容器网络可达。
 - 生产环境必须设置 `LEFIT_SERVER_ENV=prod` 与 `LEFIT_AUTH_COOKIE_SECURE=true`；`allowed_origins` 由 `PUBLIC_ORIGIN` 注入。
 - 管理员凭据只来自环境变量；登录页与 README 不展示密码。
 
-手动重新执行一次性服务（均为幂等）：
+仅在本地手动重新执行一次性服务（均为幂等）：
 
 ```powershell
-docker compose run --rm mysql-migrate
-docker compose run --rm pg-init
-docker compose run --rm admin-init
+docker compose --env-file .env -f deploy/compose.yaml run --rm mysql-migrate
+docker compose --env-file .env -f deploy/compose.yaml run --rm pg-init
+docker compose --env-file .env -f deploy/compose.yaml run --rm admin-init
 ```
 
 ## 本地开发启动
 
-1. 准备 MySQL、Redis Stack、PostgreSQL 16 + pgvector 与 OSS 参数。Go 默认连接 `redis://127.0.0.1:6379/1`；Python 读取 `ai-service/.env` 或项目根 `.env`。
+1. 准备 MySQL、Redis Stack、PostgreSQL 16 + pgvector 与 OSS 参数。Go 默认连接 `redis://127.0.0.1:6379/1`；Python 直接读取根目录 `.env`。以下每个命令块从仓库根目录开始。
 
 Go 必填：
 
@@ -215,26 +211,23 @@ LEFIT_AI_VISION_API_KEY
 
 ```powershell
 cd backend-go
-go run ./cmd/migrate up
+uv run --no-project --env-file ../.env -- go run ./cmd/migrate up
 ```
 
 3. 创建管理员（凭据仅来自环境变量）：
 
 ```powershell
-$env:ADMIN_USERNAME = "admin"
-$env:ADMIN_PASSWORD = "<16–72 字节的随机密码>"
-go run ./cmd/adminseed
+cd backend-go
+uv run --no-project --env-file ../.env -- go run ./cmd/adminseed
 ```
 
 4. 启动 PostgreSQL 并初始化检索表：
 
 ```powershell
-cd deploy/docker
-Copy-Item .env.example .env
-docker compose -f compose.pg.yaml up -d
+docker compose --env-file .env -f deploy/docker/compose.pg.yaml up -d
 
-cd ../../ai-service
-uv run python scripts/pg_schema.py up --table-version v1
+cd ai-service
+uv run --env-file ../.env python scripts/pg_schema.py up --table-version v1
 ```
 
 5. 启动 Python AI 服务：
@@ -249,7 +242,7 @@ uv run uvicorn app.main:create_app --factory --host 127.0.0.1 --port 8090
 
 ```powershell
 cd backend-go
-go run ./cmd/api
+uv run --no-project --env-file ../.env -- go run ./cmd/api
 ```
 
 7. 启动前端：
@@ -283,7 +276,7 @@ npm.cmd run dev
 
 ## 长期记忆（阶段 17）
 
-先将 MySQL 迁至 000020。在 ai-service 目录执行 `uv run python scripts/pg_schema.py up`，现有 PG 卷也要执行一次。已初始化公共知识库的环境可以只执行 `uv run python scripts/pg_schema.py memory-up`。Compose 的 pg-init 使用同一个 up 入口。
+先将 MySQL 迁至 000020。在 ai-service 目录执行 `uv run --env-file ../.env python scripts/pg_schema.py up`，现有 PG 卷也要执行一次。已初始化公共知识库的环境可以只执行 `uv run --env-file ../.env python scripts/pg_schema.py memory-up`。Compose 的 pg-init 使用同一个 up 入口。
 
 登录用户端打开「长期记忆」，阅读说明后点「同意并开启」。选择日期保存日摘要、截至当天的七日摘要或本人主动输入的训练偏好和反馈。等待状态变为「可检索」，在「AI 助手」问“最近总说没空的原因有哪些”。关闭后停止检索并清除派生索引，原列表可单独清空。日常聊天和训练无需开启。见[阶段 17 验收与复验](docs/phase-17-acceptance.md)。
 
@@ -316,12 +309,12 @@ MySQL 迁移到 000018 后，登录用户端，在「首页 → 今日概览」�
 - 常用诊断：
 
 ```powershell
-docker compose ps
-docker compose logs -f backend-go
-docker compose logs -f ai-service
-docker compose exec mysql mysqladmin ping -uroot -p
-docker compose exec postgres pg_isready
-docker compose exec redis redis-cli ping
+docker compose --env-file .env -f deploy/compose.yaml ps
+docker compose --env-file .env -f deploy/compose.yaml logs -f backend-go
+docker compose --env-file .env -f deploy/compose.yaml logs -f ai-service
+docker compose --env-file .env -f deploy/compose.yaml exec mysql mysqladmin ping -uroot -p
+docker compose --env-file .env -f deploy/compose.yaml exec postgres pg_isready
+docker compose --env-file .env -f deploy/compose.yaml exec redis redis-cli ping
 ```
 
 `/readyz` 返回失败时，先看对应依赖容器健康状态；不要通过跳过校验、关闭鉴权或改公开 bucket 绕过。
@@ -374,7 +367,7 @@ uv run python -m pytest tests/evals/test_knowledge_eval.py
 uv run python tests/evals/knowledge_eval.py --table-version eval_v1 --report ../docs/knowledge-eval-2026-12-03.md
 ```
 
-真实模型 intent 评测（需要 `ai-service/.env` 中的真实密钥）：
+真实模型 intent 评测（需要 根目录 `.env` 中的真实密钥）：
 
 ```powershell
 cd ai-service
@@ -400,8 +393,8 @@ uv run python -m pytest tests/test_intent_eval.py
 
 ```powershell
 cd ai-service
-uv run python scripts/pg_schema.py down --table-version v1
-uv run python scripts/pg_schema.py up --table-version v1
+uv run --env-file ../.env python scripts/pg_schema.py down --table-version v1
+uv run --env-file ../.env python scripts/pg_schema.py up --table-version v1
 
 cd ../backend-go
 go run ./cmd/reindexknowledge
@@ -433,7 +426,7 @@ go run ./cmd/reindexknowledge
 - 知识检索使用 PostgreSQL + pgvector；全文排序使用原生 `ts_rank_cd`，不引入外部全文评分库。
 - 知识库引用只来自检索返回值；模型不得生成 `chunk_id`、文档名或来源链接。
 - 未开放能力明确返回 `AI_CAPABILITY_NOT_AVAILABLE`（`code=3001`），不回退为 general。
-- 不提交 `.env`、真实密码、模型密钥、证书或数据库凭据。
+- 不提交 `.env`、`.env.production.example`、真实密码、模型密钥、证书或数据库凭据。
 
 ## 阶段 24 隐私与安全
 

@@ -57,7 +57,7 @@ export function trustedRecord(r?: RecordLink) {
   if (
     code &&
     r?.url === 'https://beian.mps.gov.cn/#/query/webSearch?code=' + code &&
-    r.icon === '/record.svg'
+    r.icon === '/record.png'
   )
     return r
 }
